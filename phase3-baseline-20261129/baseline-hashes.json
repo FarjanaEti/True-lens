@@ -1,0 +1,54 @@
+﻿[
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\phase2-source-hashes.json",
+        "Hash":  "24340C90468EEC31FFC264E4611235EC2D5903CD0C2EA9E69FB8794E49FA8F02"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\reference_images.json",
+        "Hash":  "7B609E19B720D057A28C8C421E623788B19E369C2CDCB29F89103776918BA2B8"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\evaluation-artifacts\\decision_engine_regressions.json",
+        "Hash":  "93183658B33772E96934D4E4646F8E2AC111A059FE8E9A7EA67AA0DA93567798"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\evaluation-artifacts\\phase2-validation.json",
+        "Hash":  "DB28DED56A68D84FED05CDBDDA702D8D0D11F07B62DDCA663234F9C9D1FCFFAC"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\crossReff.py",
+        "Hash":  "AC945EE578D05A32B120DAEB077EA15EEAFA645DD4EB10051ED033FC798A6978"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\decision_engine.py",
+        "Hash":  "3156033F5BA7E6FF9DF6123B2FEB85103D2E226AE9283917F7AD420ECEF1279B"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\forensic.py",
+        "Hash":  "5FAEF5C6F3D12A37124FE2793A170B909954362E1F767AC88686270EDB93F77A"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\page.tsx",
+        "Hash":  "CE31723F719BAA0993A650FFC143246FA04189C5BAB6884298BFCE949148CE5F"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\provinence.py",
+        "Hash":  "30852C568664002699D110A14CF76490CC63302B4AB50CCE507A4F525A80B03D"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\run_image_regressions.py",
+        "Hash":  "D7342B40C0A22BF4E30AD4BA4D023E44E885A3D9CF4A8014BA6F1298AA5C6618"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\run_phase2_validation.py",
+        "Hash":  "C838B39A2C6687823F79E9F8FCA881333AD46BA3E52C2B603FBAE5A7F1B678B4"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\test_c2pa_provenance.py",
+        "Hash":  "6A271087452A6B6B03A0E0224221336AB95F530753429518ED896D7908F2239F"
+    },
+    {
+        "Path":  "E:\\Final project\\true-lens-final-image\\phase3-baseline-20261129\\source-backups\\test_decision_engine.py",
+        "Hash":  "185EC7AB1E711A9F8B8DB30FBDEBC7E132F330CA101DD97FCB4BF9EDEB3DDA4E"
+    }
+]

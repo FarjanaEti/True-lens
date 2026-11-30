@@ -1,0 +1,76 @@
+{
+  "পদ্মা সেতু উদ্বোধন ২৫ জুন ২০২২": {
+    "status": "SEARCH_FAILED",
+    "actual_network_requests": 2,
+    "raw_results_count": 0,
+    "trusted_results_count": 0,
+    "duplicate_results_filtered": 0,
+    "blocked_response": false,
+    "response_diagnostics": [
+      {
+        "status": "SEARCH_FAILED",
+        "http_status": null,
+        "content_type": null,
+        "response_length": null,
+        "final_url": null,
+        "redirect_count": null,
+        "challenge_indicators": null,
+        "result_container_count": null,
+        "title_selector_count": null,
+        "raw_parsed_result_count": null,
+        "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x240c8b0fe90>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+      },
+      {
+        "status": "SEARCH_FAILED",
+        "http_status": null,
+        "content_type": null,
+        "response_length": null,
+        "final_url": null,
+        "redirect_count": null,
+        "challenge_indicators": null,
+        "result_container_count": null,
+        "title_selector_count": null,
+        "raw_parsed_result_count": null,
+        "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x240c91d9ad0>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+      }
+    ],
+    "results": []
+  },
+  "NASA Perseverance landed on Mars February 18 2021": {
+    "status": "SEARCH_FAILED",
+    "actual_network_requests": 2,
+    "raw_results_count": 0,
+    "trusted_results_count": 0,
+    "duplicate_results_filtered": 0,
+    "blocked_response": false,
+    "response_diagnostics": [
+      {
+        "status": "SEARCH_FAILED",
+        "http_status": null,
+        "content_type": null,
+        "response_length": null,
+        "final_url": null,
+        "redirect_count": null,
+        "challenge_indicators": null,
+        "result_container_count": null,
+        "title_selector_count": null,
+        "raw_parsed_result_count": null,
+        "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x240c91dbad0>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+      },
+      {
+        "status": "SEARCH_FAILED",
+        "http_status": null,
+        "content_type": null,
+        "response_length": null,
+        "final_url": null,
+        "redirect_count": null,
+        "challenge_indicators": null,
+        "result_container_count": null,
+        "title_selector_count": null,
+        "raw_parsed_result_count": null,
+        "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x240c91e5850>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+      }
+    ],
+    "results": []
+  }
+}

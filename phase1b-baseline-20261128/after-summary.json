@@ -1,0 +1,148 @@
+{
+  "chek.jpeg": {
+    "category": "Needs Review",
+    "likelihood": {
+      "authentic": 50,
+      "manipulated": 27,
+      "misleading_context": 23
+    },
+    "evidence_contributions": [
+      {
+        "source": "chain_of_custody",
+        "authentic": 4
+      },
+      {
+        "source": "Error Level Analysis (compression consistency)",
+        "authentic": 3.25
+      },
+      {
+        "source": "Noise & frequency-domain analysis",
+        "authentic": 2.75
+      }
+    ],
+    "crossref_score": 50,
+    "search_status": "SEARCH_FAILED",
+    "claims": null,
+    "queries": null,
+    "external_searches_performed": 2,
+    "routed_queries": 3,
+    "provider_diagnostics": {
+      "duckduckgo": {
+        "configured": true,
+        "available": false,
+        "attempted": true,
+        "routed_queries": 3,
+        "network_requests": 2,
+        "results_returned": 0,
+        "raw_parsed_results": 0,
+        "trusted_results": 0,
+        "duplicates_filtered": 0,
+        "response_diagnostics": [
+          {
+            "status": "SEARCH_FAILED",
+            "http_status": null,
+            "content_type": null,
+            "response_length": null,
+            "final_url": null,
+            "redirect_count": null,
+            "challenge_indicators": null,
+            "result_container_count": null,
+            "title_selector_count": null,
+            "raw_parsed_result_count": null,
+            "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x282f31f6d10>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+          },
+          {
+            "status": "SEARCH_FAILED",
+            "http_status": null,
+            "content_type": null,
+            "response_length": null,
+            "final_url": null,
+            "redirect_count": null,
+            "challenge_indicators": null,
+            "result_container_count": null,
+            "title_selector_count": null,
+            "raw_parsed_result_count": null,
+            "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x282f3368790>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+          }
+        ],
+        "accepted_evidence": 0,
+        "failures": 2,
+        "status": "SEARCH_FAILED"
+      },
+      "google_factcheck": {
+        "configured": false,
+        "attempted": false,
+        "network_requests": 0,
+        "results_returned": 0,
+        "accepted_evidence": 0,
+        "failures": 0,
+        "status": "NOT_CONFIGURED"
+      },
+      "news_api": {
+        "configured": false,
+        "attempted": false,
+        "network_requests": 0,
+        "results_returned": 0,
+        "accepted_evidence": 0,
+        "failures": 0,
+        "status": "NOT_CONFIGURED"
+      }
+    },
+    "sources": [],
+    "modules": {
+      "ocr": "complete",
+      "transcription": "not_applicable",
+      "claim_extraction": "ok",
+      "external_verification": "SEARCH_FAILED",
+      "cheapfake_analysis": "ok",
+      "visual_similarity": "NOT_CHECKED"
+    }
+  },
+  "carson-screenshot8_0.png": {
+    "category": "Needs Review",
+    "likelihood": {
+      "authentic": 46,
+      "manipulated": 29,
+      "misleading_context": 25
+    },
+    "evidence_contributions": [
+      {
+        "source": "chain_of_custody",
+        "authentic": 4
+      },
+      {
+        "source": "Noise & frequency-domain analysis",
+        "authentic": 2.75
+      }
+    ],
+    "crossref_score": 50,
+    "search_status": "NOT_CHECKED",
+    "claims": null,
+    "queries": null,
+    "external_searches_performed": 0,
+    "routed_queries": 0,
+    "provider_diagnostics": {
+      "duckduckgo": {
+        "configured": true,
+        "status": "NOT_APPLICABLE"
+      },
+      "google_factcheck": {
+        "configured": false,
+        "status": "NOT_APPLICABLE"
+      },
+      "news_api": {
+        "configured": false,
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "sources": [],
+    "modules": {
+      "ocr": "complete",
+      "transcription": "not_applicable",
+      "claim_extraction": "no_fact_checkable_claims",
+      "external_verification": "not_applicable",
+      "cheapfake_analysis": "ok",
+      "visual_similarity": "NOT_CHECKED"
+    }
+  }
+}

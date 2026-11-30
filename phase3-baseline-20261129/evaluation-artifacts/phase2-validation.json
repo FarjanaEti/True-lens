@@ -1,0 +1,894 @@
+{
+  "chek.jpeg": {
+    "status": "completed",
+    "photographic_regions": {
+      "module_status": "complete",
+      "classification": "COMPOSITE_WITH_PHOTOGRAPHIC_REGIONS",
+      "regions": [
+        {
+          "region_id": "region-1",
+          "bounding_box": [
+            0,
+            15,
+            1080,
+            784
+          ],
+          "source_image_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+          "crop_hash": "83e8faa8cc8dc968a15fecf293461a8feb36ea390a5f985487730773381e03ec",
+          "region_classification": "PHOTOGRAPHIC_REGION",
+          "classification_confidence": 0.949,
+          "detection_reasoning": [
+            "MERGED_ALIGNED_RECTANGULAR_BOUNDARIES",
+            "TEXTURE_COLOR_EDGE_EVIDENCE"
+          ],
+          "detection_metrics": {
+            "area_ratio": 0.7259,
+            "texture_variance": 1214.78,
+            "color_variation": 65.39,
+            "edge_density": 0.1058,
+            "text_mask_density": 0.3037
+          },
+          "applicable_forensic_modules": [
+            "noise_frequency",
+            "local_texture",
+            "face_artifacts",
+            "facial_symmetry",
+            "single_region_lighting",
+            "edge_blending",
+            "hand_artifacts"
+          ],
+          "skipped_forensic_modules": [
+            {
+              "module": "ela",
+              "reason": "REGION_CROP_IS_NOT_AN_ORIGINAL_CAMERA_FILE"
+            }
+          ],
+          "analysis_status": "COMPLETE",
+          "forensic_findings": {
+            "ela": {
+              "module_status": "not_applicable",
+              "reason": "REGION_CROP_IS_NOT_AN_ORIGINAL_CAMERA_FILE",
+              "flags": []
+            },
+            "noise_frequency": {
+              "noise_std": 11.082,
+              "noise_mean": 5.198,
+              "fft_freq_ratio": 1.682,
+              "flags": [],
+              "module_status": "ok",
+              "clean_evidence_text": "No frequency-domain anomaly was detected by the completed checks",
+              "clean_evidence_confidence": 55
+            },
+            "face_artifacts": {
+              "faces_found": 6,
+              "face_boxes": [
+                [
+                  230,
+                  397,
+                  117,
+                  161
+                ],
+                [
+                  593,
+                  422,
+                  147,
+                  205
+                ],
+                [
+                  790,
+                  445,
+                  114,
+                  148
+                ],
+                [
+                  401,
+                  394,
+                  140,
+                  195
+                ],
+                [
+                  29,
+                  424,
+                  142,
+                  186
+                ],
+                [
+                  914,
+                  474,
+                  165,
+                  216
+                ]
+              ],
+              "detection_method": "yunet_dnn",
+              "detection_confidence": "high",
+              "face_analyses": [
+                {
+                  "face_index": 1,
+                  "bounding_box": {
+                    "x": 230,
+                    "y": 397,
+                    "w": 117,
+                    "h": 161
+                  },
+                  "sharpness_ratio": 1.56,
+                  "skin_smoothness_noise": 50.74,
+                  "eyes_detected": 2,
+                  "face_flags": []
+                },
+                {
+                  "face_index": 2,
+                  "bounding_box": {
+                    "x": 593,
+                    "y": 422,
+                    "w": 147,
+                    "h": 205
+                  },
+                  "sharpness_ratio": 1.02,
+                  "skin_smoothness_noise": 51.13,
+                  "eyes_detected": 3,
+                  "face_flags": []
+                },
+                {
+                  "face_index": 3,
+                  "bounding_box": {
+                    "x": 790,
+                    "y": 445,
+                    "w": 114,
+                    "h": 148
+                  },
+                  "sharpness_ratio": 2.3,
+                  "skin_smoothness_noise": 45.34,
+                  "eyes_detected": 2,
+                  "face_flags": []
+                },
+                {
+                  "face_index": 4,
+                  "bounding_box": {
+                    "x": 401,
+                    "y": 394,
+                    "w": 140,
+                    "h": 195
+                  },
+                  "sharpness_ratio": 1.76,
+                  "skin_smoothness_noise": 46.11,
+                  "eyes_detected": 2,
+                  "face_flags": []
+                },
+                {
+                  "face_index": 5,
+                  "bounding_box": {
+                    "x": 29,
+                    "y": 424,
+                    "w": 142,
+                    "h": 186
+                  },
+                  "sharpness_ratio": 0.22,
+                  "skin_smoothness_noise": 53.07,
+                  "eyes_detected": 2,
+                  "face_flags": []
+                },
+                {
+                  "face_index": 6,
+                  "bounding_box": {
+                    "x": 914,
+                    "y": 474,
+                    "w": 165,
+                    "h": 216
+                  },
+                  "sharpness_ratio": 6.35,
+                  "skin_smoothness_noise": 56.07,
+                  "eyes_detected": 2,
+                  "face_flags": []
+                }
+              ],
+              "flags": [],
+              "module_status": "ok",
+              "coverage_status": "complete",
+              "clean_evidence_text": "No face-swap or deepfake artifacts were found by the checks that completed.",
+              "clean_evidence_confidence": 70
+            },
+            "scene_texture_lighting_edges": {
+              "metrics": {
+                "facial_symmetry_diff": 33.44,
+                "eye_color_diff": 9.79,
+                "ear_vs_cheek_texture_ratio": 1.202,
+                "edge_density_std": 0.0696,
+                "texture_coefficient_of_variation": 0.852,
+                "lighting_direction_circular_variance": 0.967
+              },
+              "flags": [
+                "LIGHTING_DIRECTION_SEVERE: circ_var=0.97 — near-maximal directional inconsistency, well beyond normal single-light-source photography; strong indicator of synthetic/composited lighting"
+              ],
+              "not_applicable_checks": [],
+              "content_context": {
+                "document_like": false,
+                "content_type": "PHOTOGRAPHIC_REGION",
+                "asset_type": "EXTRACTED_PHOTOGRAPHIC_REGION"
+              },
+              "module_status": "ok"
+            },
+            "hand_artifacts": {
+              "hand_region_found": true,
+              "regions_analyzed": 2,
+              "estimated_finger_count": 6,
+              "region_results": [
+                {
+                  "region_index": 1,
+                  "analyzable": true,
+                  "estimated_finger_count": 6
+                },
+                {
+                  "region_index": 2,
+                  "analyzable": true,
+                  "estimated_finger_count": 6
+                }
+              ],
+              "flags": [],
+              "module_status": "ok"
+            }
+          },
+          "limitations": [
+            "Screenshot recompression, resizing, and cropping artifacts are non-diagnostic.",
+            "Lighting is assessed only inside this region, never across unrelated panels.",
+            "Region findings are not added independently to whole-image scoring."
+          ]
+        }
+      ],
+      "candidate_count_before_suppression": 3,
+      "overlap_suppression": "IOU_0.60_AND_CONTAINMENT_0.85",
+      "limitations": [
+        "Region classification is heuristic and uncertain regions are not treated as photographs.",
+        "Text masks penalize but do not exclude overlaid captions."
+      ]
+    },
+    "forensics_modules": {
+      "ela": {
+        "module_status": "ok",
+        "reason": null,
+        "flags": []
+      },
+      "content_classification": {
+        "module_status": "ok",
+        "reason": null,
+        "flags": []
+      },
+      "noise_frequency": {
+        "module_status": "ok",
+        "reason": null,
+        "flags": []
+      },
+      "face_artifacts": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "ai_heuristics": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "hand_artifacts": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "photographic_regions": {
+        "module_status": "complete",
+        "reason": null,
+        "flags": []
+      }
+    },
+    "visual_similarity": {
+      "checked": false,
+      "verdict": "NOT_CHECKED",
+      "reason": "NO_REFERENCE_DATABASE",
+      "matches": [],
+      "module_status": "NOT_CHECKED",
+      "limitations": [
+        "The local reference store is empty; no internet-wide search was performed."
+      ]
+    },
+    "region_reference_matches": [
+      {
+        "region_id": "region-1",
+        "checked": false,
+        "verdict": "NOT_CHECKED",
+        "reason": "NO_REFERENCE_DATABASE",
+        "matches": [],
+        "module_status": "NOT_CHECKED",
+        "limitations": [
+          "The local reference store is empty; no internet-wide search was performed."
+        ]
+      }
+    ],
+    "cross_reference_modules": {
+      "ocr": "complete",
+      "transcription": "not_applicable",
+      "claim_extraction": "ok",
+      "external_verification": "SEARCH_FAILED",
+      "cheapfake_analysis": "ok",
+      "visual_similarity": "NOT_CHECKED",
+      "photographic_region_detection": "complete",
+      "region_reference_matching": "complete"
+    },
+    "claims_checked": 1,
+    "claim_results": [
+      {
+        "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+        "language": "bn",
+        "ocr_confidence": 0.67,
+        "original_ocr_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+        "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+        "source_lines": [
+          "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+        ],
+        "reconstruction_status": "NOT_RECONSTRUCTED",
+        "claim_type": "FACTUAL_CLAIM",
+        "is_fact_checkable": true,
+        "is_primary_claim": false,
+        "categories": [],
+        "matched_entities": {
+          "events": [
+            "লড়াই"
+          ],
+          "locations": [
+            "ঢাকা"
+          ],
+          "dates": [],
+          "persons": [],
+          "organizations": [],
+          "numbers": [],
+          "time_references": [],
+          "religious_references": []
+        },
+        "evidence_sources": [],
+        "evidence_comparisons": [],
+        "search_queries": [
+          "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজধানীবাসী",
+          "\"ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজধানীবাসী\"",
+          "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার"
+        ],
+        "search_trace": [
+          {
+            "query": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজধানীবাসী",
+            "status": "SEARCH_FAILED",
+            "requests_made": 2,
+            "results": [],
+            "error": null,
+            "provider_diagnostics": {
+              "blocked_response": false,
+              "raw_parsed_results": 0,
+              "trusted_results": 0,
+              "duplicates_filtered": 0,
+              "responses": [
+                {
+                  "status": "SEARCH_FAILED",
+                  "http_status": null,
+                  "content_type": null,
+                  "response_length": null,
+                  "final_url": null,
+                  "redirect_count": null,
+                  "challenge_indicators": null,
+                  "result_container_count": null,
+                  "title_selector_count": null,
+                  "raw_parsed_result_count": null,
+                  "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x23471090690>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+                },
+                {
+                  "status": "SEARCH_FAILED",
+                  "http_status": null,
+                  "content_type": null,
+                  "response_length": null,
+                  "final_url": null,
+                  "redirect_count": null,
+                  "challenge_indicators": null,
+                  "result_container_count": null,
+                  "title_selector_count": null,
+                  "raw_parsed_result_count": null,
+                  "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x234709c47d0>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+                }
+              ]
+            }
+          },
+          {
+            "query": "\"ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজধানীবাসী\"",
+            "status": "SEARCH_FAILED",
+            "requests_made": 2,
+            "results": [],
+            "error": null,
+            "provider_diagnostics": {
+              "blocked_response": false,
+              "raw_parsed_results": 0,
+              "trusted_results": 0,
+              "duplicates_filtered": 0,
+              "responses": [
+                {
+                  "status": "SEARCH_FAILED",
+                  "http_status": null,
+                  "content_type": null,
+                  "response_length": null,
+                  "final_url": null,
+                  "redirect_count": null,
+                  "challenge_indicators": null,
+                  "result_container_count": null,
+                  "title_selector_count": null,
+                  "raw_parsed_result_count": null,
+                  "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x23471090690>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+                },
+                {
+                  "status": "SEARCH_FAILED",
+                  "http_status": null,
+                  "content_type": null,
+                  "response_length": null,
+                  "final_url": null,
+                  "redirect_count": null,
+                  "challenge_indicators": null,
+                  "result_container_count": null,
+                  "title_selector_count": null,
+                  "raw_parsed_result_count": null,
+                  "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x234709c47d0>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+                }
+              ]
+            }
+          },
+          {
+            "query": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার",
+            "status": "SEARCH_FAILED",
+            "requests_made": 0,
+            "results": [],
+            "error": null,
+            "provider_diagnostics": {
+              "blocked_response": false,
+              "raw_parsed_results": 0,
+              "trusted_results": 0,
+              "duplicates_filtered": 0,
+              "responses": []
+            }
+          }
+        ],
+        "verdict": "SEARCH_FAILED",
+        "search_status": "SEARCH_FAILED",
+        "structured_errors": [
+          {
+            "status": "SEARCH_FAILED",
+            "reason": "External search provider unavailable",
+            "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+          }
+        ],
+        "confidence": 0.0,
+        "reasoning": [
+          "External search failed; no authenticity inference was made."
+        ],
+        "verification_reason": "External search failed; no authenticity inference was made."
+      }
+    ],
+    "provider_diagnostics": {
+      "duckduckgo": {
+        "configured": true,
+        "available": false,
+        "attempted": true,
+        "routed_queries": 3,
+        "network_requests": 2,
+        "results_returned": 0,
+        "raw_parsed_results": 0,
+        "trusted_results": 0,
+        "duplicates_filtered": 0,
+        "response_diagnostics": [
+          {
+            "status": "SEARCH_FAILED",
+            "http_status": null,
+            "content_type": null,
+            "response_length": null,
+            "final_url": null,
+            "redirect_count": null,
+            "challenge_indicators": null,
+            "result_container_count": null,
+            "title_selector_count": null,
+            "raw_parsed_result_count": null,
+            "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x23471090690>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+          },
+          {
+            "status": "SEARCH_FAILED",
+            "http_status": null,
+            "content_type": null,
+            "response_length": null,
+            "final_url": null,
+            "redirect_count": null,
+            "challenge_indicators": null,
+            "result_container_count": null,
+            "title_selector_count": null,
+            "raw_parsed_result_count": null,
+            "error": "HTTPSConnectionPool(host='html.duckduckgo.com', port=443): Max retries exceeded with url: /html/ (Caused by ProxyError('Unable to connect to proxy', ConnectTimeoutError(<HTTPSConnection(host='127.0.0.1', port=9) at 0x234709c47d0>, 'Connection to 127.0.0.1 timed out. (connect timeout=2)')))"
+          }
+        ],
+        "accepted_evidence": 0,
+        "failures": 2,
+        "status": "SEARCH_FAILED"
+      },
+      "google_factcheck": {
+        "configured": false,
+        "attempted": false,
+        "network_requests": 0,
+        "results_returned": 0,
+        "accepted_evidence": 0,
+        "failures": 0,
+        "status": "NOT_CONFIGURED"
+      },
+      "news_api": {
+        "configured": false,
+        "attempted": false,
+        "network_requests": 0,
+        "results_returned": 0,
+        "accepted_evidence": 0,
+        "failures": 0,
+        "status": "NOT_CONFIGURED"
+      }
+    },
+    "external_searches_performed": 2,
+    "final_verdict": "Needs Review",
+    "likelihood": {
+      "authentic": 50,
+      "manipulated": 27,
+      "misleading_context": 23
+    },
+    "evidence_contributions": [
+      {
+        "source": "chain_of_custody",
+        "authentic": 4
+      },
+      {
+        "source": "Error Level Analysis (compression consistency)",
+        "authentic": 3.25
+      },
+      {
+        "source": "Noise & frequency-domain analysis",
+        "authentic": 2.75
+      }
+    ],
+    "warnings": [
+      "No C2PA provenance metadata was found; absence is neutral.",
+      "Context remains unresolved; missing claims or search results establish neither truth nor falsity.",
+      "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried.",
+      "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+      "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+      "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+      "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions.",
+      "Forensics module face_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module ai_heuristics: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module hand_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module photographic_regions: COMPLETE; no evidence inferred from unavailability.",
+      "Claim verification: SEARCH_FAILED; no authenticity inference was made.",
+      "Cross-reference module ocr: complete; missing coverage remains neutral.",
+      "Cross-reference module transcription: not_applicable; missing coverage remains neutral.",
+      "Cross-reference module external_verification: SEARCH_FAILED; missing coverage remains neutral.",
+      "Cross-reference module visual_similarity: NOT_CHECKED; missing coverage remains neutral.",
+      "Cross-reference module photographic_region_detection: complete; missing coverage remains neutral.",
+      "Cross-reference module region_reference_matching: complete; missing coverage remains neutral.",
+      "Likelihood values are an evidence distribution, not calibrated probabilities."
+    ]
+  },
+  "carson-screenshot8_0.png": {
+    "status": "completed",
+    "photographic_regions": {
+      "module_status": "complete",
+      "classification": "COMPOSITE_WITH_PHOTOGRAPHIC_REGIONS",
+      "regions": [
+        {
+          "region_id": "region-1",
+          "bounding_box": [
+            83,
+            444,
+            1260,
+            1259
+          ],
+          "source_image_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+          "crop_hash": "0e2fd27aae6f0755cc728e21eed5a6035e1d396ab125f2d796dcafd7a21acb58",
+          "region_classification": "PHOTOGRAPHIC_REGION",
+          "classification_confidence": 0.864,
+          "detection_reasoning": [
+            "MERGED_ALIGNED_RECTANGULAR_BOUNDARIES",
+            "TEXTURE_COLOR_EDGE_EVIDENCE"
+          ],
+          "detection_metrics": {
+            "area_ratio": 0.6141,
+            "texture_variance": 190.83,
+            "color_variation": 66.08,
+            "edge_density": 0.0438,
+            "text_mask_density": 0.0988
+          },
+          "applicable_forensic_modules": [
+            "noise_frequency",
+            "local_texture",
+            "face_artifacts",
+            "facial_symmetry",
+            "single_region_lighting",
+            "edge_blending",
+            "hand_artifacts"
+          ],
+          "skipped_forensic_modules": [
+            {
+              "module": "ela",
+              "reason": "REGION_CROP_IS_NOT_AN_ORIGINAL_CAMERA_FILE"
+            }
+          ],
+          "analysis_status": "COMPLETE",
+          "forensic_findings": {
+            "ela": {
+              "module_status": "not_applicable",
+              "reason": "REGION_CROP_IS_NOT_AN_ORIGINAL_CAMERA_FILE",
+              "flags": []
+            },
+            "noise_frequency": {
+              "noise_std": 4.305,
+              "noise_mean": 1.469,
+              "fft_freq_ratio": 2.001,
+              "flags": [],
+              "module_status": "ok",
+              "clean_evidence_text": "No frequency-domain anomaly was detected by the completed checks",
+              "clean_evidence_confidence": 55
+            },
+            "face_artifacts": {
+              "faces_found": 3,
+              "face_boxes": [
+                [
+                  423,
+                  247,
+                  240,
+                  351
+                ],
+                [
+                  973,
+                  171,
+                  19,
+                  24
+                ],
+                [
+                  1099,
+                  86,
+                  19,
+                  25
+                ]
+              ],
+              "detection_method": "yunet_dnn",
+              "detection_confidence": "high",
+              "face_analyses": [
+                {
+                  "face_index": 1,
+                  "bounding_box": {
+                    "x": 423,
+                    "y": 247,
+                    "w": 240,
+                    "h": 351
+                  },
+                  "sharpness_ratio": 0.28,
+                  "skin_smoothness_noise": 49.3,
+                  "eyes_detected": 2,
+                  "face_flags": []
+                },
+                {
+                  "face_index": 2,
+                  "bounding_box": {
+                    "x": 973,
+                    "y": 171,
+                    "w": 19,
+                    "h": 24
+                  },
+                  "sharpness_ratio": 0.13,
+                  "skin_smoothness_noise": 16.53,
+                  "eyes_detected": 0,
+                  "face_flags": [
+                    "FACE_2_NO_EYES: No eyes detected in face region — weak indicator; may simply be a detector miss (angle, occlusion, glasses, closed eyes)"
+                  ]
+                },
+                {
+                  "face_index": 3,
+                  "bounding_box": {
+                    "x": 1099,
+                    "y": 86,
+                    "w": 19,
+                    "h": 25
+                  },
+                  "sharpness_ratio": 0.21,
+                  "skin_smoothness_noise": 11.51,
+                  "eyes_detected": 0,
+                  "face_flags": [
+                    "FACE_3_NO_EYES: No eyes detected in face region — weak indicator; may simply be a detector miss (angle, occlusion, glasses, closed eyes)"
+                  ]
+                }
+              ],
+              "flags": [
+                "FACE_2_NO_EYES: No eyes detected in face region — weak indicator; may simply be a detector miss (angle, occlusion, glasses, closed eyes)",
+                "FACE_3_NO_EYES: No eyes detected in face region — weak indicator; may simply be a detector miss (angle, occlusion, glasses, closed eyes)"
+              ],
+              "module_status": "partial",
+              "coverage_status": "partial",
+              "coverage_reason": "FEWER_THAN_TWO_RELIABLE_EYES",
+              "inconclusive_evidence_text": "Face localization succeeded, but fewer than two reliable eyes were detected; eye consistency checks did not run and the face result is inconclusive."
+            },
+            "scene_texture_lighting_edges": {
+              "metrics": {
+                "facial_symmetry_diff": 49.67,
+                "eye_color_diff": 6.1,
+                "ear_vs_cheek_texture_ratio": 1.285,
+                "edge_density_std": 0.0318,
+                "texture_coefficient_of_variation": 0.979,
+                "lighting_direction_circular_variance": 0.959
+              },
+              "flags": [
+                "FACE_ASYMMETRY_ANOMALY: Left/right face halves diverge sharply (diff=49.7) — weak indicator; can also result from pose angle or lighting",
+                "EYE_CATCHLIGHT_MISMATCH: Reflection highlight present in one eye but not the other — weak-to-moderate indicator of compositing/AI generation",
+                "LIGHTING_DIRECTION_SEVERE: circ_var=0.96 — near-maximal directional inconsistency, well beyond normal single-light-source photography; strong indicator of synthetic/composited lighting"
+              ],
+              "not_applicable_checks": [],
+              "content_context": {
+                "document_like": false,
+                "content_type": "PHOTOGRAPHIC_REGION",
+                "asset_type": "EXTRACTED_PHOTOGRAPHIC_REGION"
+              },
+              "module_status": "ok"
+            },
+            "hand_artifacts": {
+              "hand_region_found": true,
+              "regions_analyzed": 2,
+              "estimated_finger_count": 8,
+              "region_results": [
+                {
+                  "region_index": 1,
+                  "analyzable": true,
+                  "estimated_finger_count": 8
+                },
+                {
+                  "region_index": 2,
+                  "analyzable": true,
+                  "estimated_finger_count": 7
+                }
+              ],
+              "flags": [
+                "HAND_FINGER_COUNT_ANOMALY: Region 1 — estimated 8 finger-like protrusions on a detected hand-shaped region — weak indicator; this heuristic is noisy (occlusion, pose, jewelry commonly cause miscounts) and should not be relied on alone",
+                "HAND_FINGER_COUNT_ANOMALY: Region 2 — estimated 7 finger-like protrusions on a detected hand-shaped region — weak indicator; this heuristic is noisy (occlusion, pose, jewelry commonly cause miscounts) and should not be relied on alone"
+              ],
+              "module_status": "ok"
+            }
+          },
+          "limitations": [
+            "Screenshot recompression, resizing, and cropping artifacts are non-diagnostic.",
+            "Lighting is assessed only inside this region, never across unrelated panels.",
+            "Region findings are not added independently to whole-image scoring."
+          ]
+        }
+      ],
+      "candidate_count_before_suppression": 3,
+      "overlap_suppression": "IOU_0.60_AND_CONTAINMENT_0.85",
+      "limitations": [
+        "Region classification is heuristic and uncertain regions are not treated as photographs.",
+        "Text masks penalize but do not exclude overlaid captions."
+      ]
+    },
+    "forensics_modules": {
+      "ela": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "content_classification": {
+        "module_status": "ok",
+        "reason": null,
+        "flags": []
+      },
+      "noise_frequency": {
+        "module_status": "ok",
+        "reason": null,
+        "flags": []
+      },
+      "face_artifacts": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "ai_heuristics": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "hand_artifacts": {
+        "module_status": "not_applicable",
+        "reason": null,
+        "flags": []
+      },
+      "photographic_regions": {
+        "module_status": "complete",
+        "reason": null,
+        "flags": []
+      }
+    },
+    "visual_similarity": {
+      "checked": false,
+      "verdict": "NOT_CHECKED",
+      "reason": "NO_REFERENCE_DATABASE",
+      "matches": [],
+      "module_status": "NOT_CHECKED",
+      "limitations": [
+        "The local reference store is empty; no internet-wide search was performed."
+      ]
+    },
+    "region_reference_matches": [
+      {
+        "region_id": "region-1",
+        "checked": false,
+        "verdict": "NOT_CHECKED",
+        "reason": "NO_REFERENCE_DATABASE",
+        "matches": [],
+        "module_status": "NOT_CHECKED",
+        "limitations": [
+          "The local reference store is empty; no internet-wide search was performed."
+        ]
+      }
+    ],
+    "cross_reference_modules": {
+      "ocr": "complete",
+      "transcription": "not_applicable",
+      "claim_extraction": "no_fact_checkable_claims",
+      "external_verification": "not_applicable",
+      "cheapfake_analysis": "ok",
+      "visual_similarity": "NOT_CHECKED",
+      "photographic_region_detection": "complete",
+      "region_reference_matching": "complete"
+    },
+    "claims_checked": 0,
+    "claim_results": [],
+    "provider_diagnostics": {
+      "duckduckgo": {
+        "configured": true,
+        "status": "NOT_APPLICABLE"
+      },
+      "google_factcheck": {
+        "configured": false,
+        "status": "NOT_APPLICABLE"
+      },
+      "news_api": {
+        "configured": false,
+        "status": "NOT_APPLICABLE"
+      }
+    },
+    "external_searches_performed": 0,
+    "final_verdict": "Needs Review",
+    "likelihood": {
+      "authentic": 46,
+      "manipulated": 29,
+      "misleading_context": 25
+    },
+    "evidence_contributions": [
+      {
+        "source": "chain_of_custody",
+        "authentic": 4
+      },
+      {
+        "source": "Noise & frequency-domain analysis",
+        "authentic": 2.75
+      }
+    ],
+    "warnings": [
+      "No C2PA provenance metadata was found; absence is neutral.",
+      "Context remains unresolved; missing claims or search results establish neither truth nor falsity.",
+      "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried.",
+      "Error Level Analysis (compression consistency): NOT_APPLICABLE — ela not_applicable; no clean evidence was inferred.",
+      "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+      "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+      "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+      "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions.",
+      "Forensics module ela: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module face_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module ai_heuristics: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module hand_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module photographic_regions: COMPLETE; no evidence inferred from unavailability.",
+      "Cross-reference module ocr: complete; missing coverage remains neutral.",
+      "Cross-reference module transcription: not_applicable; missing coverage remains neutral.",
+      "Cross-reference module claim_extraction: no_fact_checkable_claims; missing coverage remains neutral.",
+      "Cross-reference module external_verification: not_applicable; missing coverage remains neutral.",
+      "Cross-reference module visual_similarity: NOT_CHECKED; missing coverage remains neutral.",
+      "Cross-reference module photographic_region_detection: complete; missing coverage remains neutral.",
+      "Cross-reference module region_reference_matching: complete; missing coverage remains neutral.",
+      "Likelihood values are an evidence distribution, not calibrated probabilities."
+    ]
+  }
+}

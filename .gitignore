@@ -1,0 +1,44 @@
+frontend/node_modules/
+frontend/.next/
+frontend/.env.local
+__pycache__/
+
+# Python environments
+.venv*/
+venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+.next/
+out/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Model weights
+*.pth
+*.pt
+*.safetensors
+*.ckpt
+*.bin
+*.onnx
+
+# Experimental files
+recovery-checkpoints/
+TrueLens_Test_Images/
+result/
+*.log
+
+# Isolated models (preserve worker)
+.isolated/*
+!.isolated/forensics-guard/
+.isolated/forensics-guard/*
+!.isolated/forensics-guard/pipeline_worker.py
+
+# Cache
+.cache/
+.pytest_cache/

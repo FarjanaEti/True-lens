@@ -1,0 +1,1849 @@
+{
+  "status": "completed",
+  "processed_at": "2026-11-28T18:10:50.064913+00:00",
+  "input_type": "local_file",
+  "media_type": "image",
+  "agents": {
+    "ingestor": {
+      "status": "success",
+      "processed_at": "2026-11-29T00:10:41.785915",
+      "input_type": "local_file",
+      "media_type": "image",
+      "canonical_format": "png",
+      "file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+      "normalized_file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+      "source_file_path": "E:\\Final project\\true-lens-final-image\\carson-screenshot8_0.png",
+      "downloaded_file_path": "E:\\Final project\\true-lens-final-image\\carson-screenshot8_0.png",
+      "source_file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+      "normalized_file_hash": "534edffdaf104895fe0a4f49f496630873f8b7282554b5ca814113908a06e6c0",
+      "image_info": {
+        "detected_format": "PNG",
+        "width": 1400,
+        "height": 1845,
+        "frame_count": 1
+      },
+      "ready_for_next_agent": true
+    },
+    "provenance": {
+      "status": "success",
+      "processed_at": "2026-11-29T00:10:42.025873",
+      "agent": "provenance",
+      "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+      "source_file_path": "E:\\Final project\\true-lens-final-image\\carson-screenshot8_0.png",
+      "media_type": "image",
+      "file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+      "metadata": {
+        "raw": {
+          "_source_format": "PNG",
+          "_dimensions": {
+            "width": 1400,
+            "height": 1845
+          },
+          "_xmp_detected": false,
+          "_iptc_detected": false
+        },
+        "flags": [
+          "NO_EXIF: Image has no EXIF data at all"
+        ],
+        "exif_status": "MISSING",
+        "xmp_status": "MISSING",
+        "iptc_status": "MISSING",
+        "thumbnail_status": "NOT_APPLICABLE"
+      },
+      "c2pa": {
+        "c2pa_present": false,
+        "c2pa_valid": false,
+        "c2pa_status": "NO_C2PA",
+        "presence_status": "MISSING",
+        "verification_status": "NOT_CHECKED",
+        "c2pa_issuer": null,
+        "c2pa_timestamp": null,
+        "c2pa_claims": [],
+        "sdk_validation_state": null,
+        "signature_valid": false,
+        "asset_binding_valid": false,
+        "credential_trusted": false,
+        "applicable_verification": false,
+        "validation_failures": [],
+        "execution_state": "DID_NOT_RUN",
+        "trust_status": "NOT_CHECKED",
+        "generative_ai_declared": false,
+        "generative_ai_assertions": [],
+        "note": "No C2PA manifest found. This is a weak/neutral provenance signal, not evidence that the image is manipulated."
+      },
+      "hash_lookup": {
+        "hash_match": false,
+        "verdict": "NOT_CHECKED",
+        "source": null,
+        "detail": "External hash database lookup is not implemented in this build",
+        "source_layer": "external"
+      },
+      "provenance_score": 50,
+      "provenance_confidence": "LOW",
+      "provenance_reasoning": [
+        "NO_C2PA:No C2PA Content Credentials were found.This is only a weak negative signal because most online videoscurrently do not contain C2PA manifests.",
+        "HASH_UNKNOWN: No prior record in internal database (external lookup not implemented)",
+        "HASH_INTEGRITY_OK: Recomputed hash matches Ingestor Agent's reported hash",
+        "METADATA_FLAG [LOW_CONFIDENCE]: NO_EXIF: Image has no EXIF data at all"
+      ],
+      "chain_of_custody_established": false,
+      "metadata_summary": {
+        "media_type": "image",
+        "software_or_encoder": null,
+        "camera_make": null,
+        "camera_model": null,
+        "dimensions": {
+          "width": 1400,
+          "height": 1845
+        },
+        "source_format": "PNG",
+        "extraction_method": "exif/exifread",
+        "total_flags_raised": 1
+      },
+      "confidence_breakdown": {
+        "HIGH_CONFIDENCE": [],
+        "MEDIUM_CONFIDENCE": [],
+        "LOW_CONFIDENCE": [
+          "NO_EXIF: Image has no EXIF data at all"
+        ]
+      },
+      "integrity_check": {
+        "recomputed_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "ingestor_reported_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "hash_mismatch": false
+      },
+      "hash_recomputed": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+      "hash_matches_ingestor": true,
+      "analysis_notes": [
+        "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried."
+      ],
+      "ready_for_next_agent": true
+    },
+    "forensics": {
+      "status": "success",
+      "processed_at": "2026-11-29T00:10:44.478604",
+      "agent": "forensics",
+      "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+      "media_type": "image",
+      "media_authenticity": "UNCERTAIN",
+      "confidence": 41,
+      "evidence_strength": "NONE",
+      "forensics_score": 85,
+      "evidence": [
+        "No frequency-domain anomaly was detected by the completed checks"
+      ],
+      "recommended_next_step": "SEND_TO_CROSS_REFERENCE",
+      "explainability": [
+        {
+          "feature_checked": "Error Level Analysis (compression consistency)",
+          "result": "ela not_applicable",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        },
+        {
+          "feature_checked": "Noise & frequency-domain analysis",
+          "result": "No frequency-domain anomaly was detected by the completed checks",
+          "confidence": 55,
+          "contribution_to_score": 0,
+          "execution_state": "RAN_AND_FOUND_NOTHING"
+        },
+        {
+          "feature_checked": "Face artifact / deepfake detector",
+          "result": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        },
+        {
+          "feature_checked": "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting)",
+          "result": "ai_heuristics not_applicable",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        },
+        {
+          "feature_checked": "Hand/finger artifact heuristic",
+          "result": "hand_artifacts not_applicable",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        }
+      ],
+      "analysis_limitations": [
+        "Error Level Analysis (compression consistency): NOT_APPLICABLE — ela not_applicable; no clean evidence was inferred.",
+        "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+        "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+        "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+        "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions."
+      ],
+      "score_reasoning": [
+        "AUTHENTICITY_DOWNGRADE: Heuristic checks alone cannot establish image authenticity; no verified positive provenance was available.",
+        "CORROBORATION_DOWNGRADE: forensics_score=85 was in the AUTHENTIC band, but 0 independent evidence dimension(s) showed real findings together (), so the verdict was downgraded to UNCERTAIN rather than reported as AUTHENTIC."
+      ],
+      "raw_findings": {
+        "ela": {
+          "flags": [],
+          "module_status": "not_applicable",
+          "ela_module_applicable": false,
+          "source_format": "PNG",
+          "clean_evidence_confidence": 0,
+          "clean_evidence_text": "ELA is NOT_APPLICABLE to source format PNG. No ELA evidence or score penalty was produced."
+        },
+        "content_classification": {
+          "content_type": "DOCUMENT_OR_LAYOUT",
+          "asset_type": "COMPOSITE_GRAPHIC",
+          "document_like": true,
+          "text_row_candidates": 64,
+          "rectangular_region_candidates": 10,
+          "threshold_foreground_density": 0.0917,
+          "text_row_coverage": 0.1516,
+          "classification_reasons": [
+            "DENSE_TEXT_ROW_STRUCTURE"
+          ],
+          "module_status": "ok"
+        },
+        "noise_frequency": {
+          "noise_std": 7.722,
+          "noise_mean": 2.295,
+          "fft_freq_ratio": 1.834,
+          "flags": [],
+          "module_status": "ok",
+          "clean_evidence_text": "No frequency-domain anomaly was detected by the completed checks",
+          "clean_evidence_confidence": 55
+        },
+        "face_artifacts": {
+          "faces_found": 0,
+          "face_boxes": [],
+          "flags": [],
+          "module_status": "not_applicable",
+          "clean_evidence_text": "Face-artifact analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+          "clean_evidence_confidence": 0,
+          "skip_reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+        },
+        "ai_heuristics": {
+          "metrics": {},
+          "flags": [],
+          "module_status": "not_applicable",
+          "content_context": {
+            "content_type": "DOCUMENT_OR_LAYOUT",
+            "asset_type": "COMPOSITE_GRAPHIC",
+            "document_like": true,
+            "text_row_candidates": 64,
+            "rectangular_region_candidates": 10,
+            "threshold_foreground_density": 0.0917,
+            "text_row_coverage": 0.1516,
+            "classification_reasons": [
+              "DENSE_TEXT_ROW_STRUCTURE"
+            ],
+            "module_status": "ok"
+          },
+          "not_applicable_checks": [
+            "FACE_AND_SCENE_AI_HEURISTICS: NOT_APPLICABLE to document, screenshot, collage, poster, or multi-panel layout content"
+          ]
+        },
+        "hand_artifacts": {
+          "flags": [],
+          "module_status": "not_applicable",
+          "clean_evidence_text": "Hand analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+          "clean_evidence_confidence": 0
+        }
+      },
+      "module_execution": {
+        "ela": {
+          "status": "not_applicable",
+          "reason": null
+        },
+        "content_classification": {
+          "status": "ok",
+          "reason": null
+        },
+        "noise_frequency": {
+          "status": "ok",
+          "reason": null
+        },
+        "face_artifacts": {
+          "status": "not_applicable",
+          "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+        },
+        "ai_heuristics": {
+          "status": "not_applicable",
+          "reason": null
+        },
+        "hand_artifacts": {
+          "status": "not_applicable",
+          "reason": null
+        }
+      },
+      "modules_not_run": [
+        {
+          "module": "ela",
+          "status": "not_applicable",
+          "reason": null
+        },
+        {
+          "module": "face_artifacts",
+          "status": "not_applicable",
+          "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+        },
+        {
+          "module": "ai_heuristics",
+          "status": "not_applicable",
+          "reason": null
+        },
+        {
+          "module": "hand_artifacts",
+          "status": "not_applicable",
+          "reason": null
+        }
+      ],
+      "all_flags": [],
+      "total_flags_found": 0,
+      "ready_for_next_agent": true
+    },
+    "cross_reference": {
+      "status": "completed",
+      "agent": "cross_reference",
+      "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+      "media_type": "image",
+      "crossref_score": 50,
+      "crossref_note": "CROSSREF_NEUTRAL",
+      "crossref_score_reasoning": [
+        "CROSSREF_NEUTRAL: No fact-checkable claims were checked — scored as neutral (50).",
+        "VISUAL_SIMILARITY_NEUTRAL: Visual similarity was not checked against a populated database; no score impact."
+      ],
+      "claims_checked": 0,
+      "claim_results": [],
+      "verified_count": 0,
+      "debunked_count": 0,
+      "unverified_count": 0,
+      "sources_used": [],
+      "source_results": [],
+      "sources": [],
+      "search_status": "NOT_CHECKED",
+      "external_searches_performed": 0,
+      "routed_queries": 0,
+      "provider_diagnostics": {
+        "duckduckgo": {
+          "configured": true,
+          "status": "NOT_APPLICABLE"
+        },
+        "google_factcheck": {
+          "configured": false,
+          "status": "NOT_APPLICABLE"
+        },
+        "news_api": {
+          "configured": false,
+          "status": "NOT_APPLICABLE"
+        }
+      },
+      "reasoning": [
+        "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+        "NO_FACTUAL_CLAIM_EXTRACTED: No fact-checkable factual claim was extracted from available OCR/transcript text. Opinion, advice, and rhetorical statements are excluded from external verification. See visual_similarity for the independent perceptual-hash check.",
+        "CAPTION_LACKS_CONTEXT: Text appears primarily emotional/religious and contains no identifiable factual event."
+      ],
+      "flags": [
+        "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+        "NO_FACTUAL_CLAIM_EXTRACTED: No fact-checkable factual claim was extracted from available OCR/transcript text. Opinion, advice, and rhetorical statements are excluded from external verification. See visual_similarity for the independent perceptual-hash check.",
+        "CAPTION_LACKS_CONTEXT: Text appears primarily emotional/religious and contains no identifiable factual event."
+      ],
+      "cheapfake_analysis": {
+        "cheapfake_phrases_found": [],
+        "extraordinary_claim_detected": false,
+        "old_dates_in_text": [],
+        "stale_media_language_found": [],
+        "caption_lacks_context": true,
+        "ocr_transcript_mismatches": [],
+        "flags": [
+          "CAPTION_LACKS_CONTEXT: Text appears primarily emotional/religious and contains no identifiable factual event."
+        ]
+      },
+      "visual_similarity": {
+        "checked": false,
+        "verdict": "NOT_CHECKED",
+        "flags": [
+          "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight."
+        ],
+        "module_status": "NOT_CHECKED",
+        "reason": "NO_REFERENCE_DATABASE"
+      },
+      "publisher": {
+        "detected": false,
+        "name": null,
+        "domain": null,
+        "confidence": "NONE",
+        "method": "NO_RELIABLE_PUBLISHER_CLUE",
+        "evidence": [],
+        "note": "No exact configured publisher branding token was recovered from OCR."
+      },
+      "source_matches": [],
+      "image_matches": [],
+      "ocr_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+      "transcript": "",
+      "language_detected": "bn+en",
+      "ocr": {
+        "status": "complete",
+        "language": "ben+eng",
+        "selected_language": "ben+eng",
+        "available_languages": [
+          "ben",
+          "eng",
+          "osd"
+        ],
+        "missing_languages": [],
+        "attempts": [
+          {
+            "name": "orientation_corrected",
+            "pass": "orientation_corrected",
+            "characters": 333,
+            "quality_score": 78.0,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+          },
+          {
+            "name": "upscaled_sparse",
+            "pass": "upscaled_sparse",
+            "characters": 420,
+            "quality_score": 74.9,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "VAL THOR @\n\n@CMDRVALTHOR\n\no\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\n\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\n\nrighteousness; and all these things shall be added unto you.”\n\nমাক\n\nc.”\n\n[এ\n\n;\n\nhe\n\na.\n\nV7\n\nআজিজ\n\n৮.৯\n\n৬74\n\n)\n\na\n\n>\n\nপা\n\n—\n\nNA\n\n৯\n\na\n\nat\n\nMAN\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+          },
+          {
+            "name": "document_grayscale",
+            "pass": "document_grayscale",
+            "characters": 333,
+            "quality_score": 78.0,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "VAL THOR @\n@CMDRVALTHOR\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+          },
+          {
+            "name": "document_threshold",
+            "pass": "document_threshold",
+            "characters": 375,
+            "quality_score": 76.1,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "৬/১-71101২ @ a\n\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this$] said the world needs God now’more than ever!\nfAmeny\nMatthew, 6:33, But seek ye first the kingdom of God¥and his\nrighteousness; and all these things shall be added unto you.\n\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\n১ 1:58 PM Oct.28202498172.6K Views)"
+          }
+        ],
+        "passes": [
+          {
+            "name": "orientation_corrected",
+            "pass": "orientation_corrected",
+            "characters": 333,
+            "quality_score": 78.0,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+          },
+          {
+            "name": "upscaled_sparse",
+            "pass": "upscaled_sparse",
+            "characters": 420,
+            "quality_score": 74.9,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "VAL THOR @\n\n@CMDRVALTHOR\n\no\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\n\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\n\nrighteousness; and all these things shall be added unto you.”\n\nমাক\n\nc.”\n\n[এ\n\n;\n\nhe\n\na.\n\nV7\n\nআজিজ\n\n৮.৯\n\n৬74\n\n)\n\na\n\n>\n\nপা\n\n—\n\nNA\n\n৯\n\na\n\nat\n\nMAN\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+          },
+          {
+            "name": "document_grayscale",
+            "pass": "document_grayscale",
+            "characters": 333,
+            "quality_score": 78.0,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "VAL THOR @\n@CMDRVALTHOR\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+          },
+          {
+            "name": "document_threshold",
+            "pass": "document_threshold",
+            "characters": 375,
+            "quality_score": 76.1,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "৬/১-71101২ @ a\n\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this$] said the world needs God now’more than ever!\nfAmeny\nMatthew, 6:33, But seek ye first the kingdom of God¥and his\nrighteousness; and all these things shall be added unto you.\n\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\n১ 1:58 PM Oct.28202498172.6K Views)"
+          }
+        ],
+        "quality_score": 75.9,
+        "coverage": {
+          "bangla_coverage": 7.3,
+          "english_coverage": 76.4
+        },
+        "text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+        "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+        "normalized_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+        "reconstructed_headline": "Please keep North Carolina andjlennessee in your prayers: Don't act like you didn't see this. | said the world needs God now, more than ever! Matthew 6:33 “But seek ye first the kingdom of God, and his",
+        "headline_reconstruction": {
+          "text": "Please keep North Carolina andjlennessee in your prayers: Don't act like you didn't see this. | said the world needs God now, more than ever! Matthew 6:33 “But seek ye first the kingdom of God, and his",
+          "status": "INCOMPLETE",
+          "source_lines": [
+            "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+            "you didn't see this. | said the world needs God now, more than ever!",
+            "Matthew 6:33 “But seek ye first the kingdom of God, and his"
+          ],
+          "reasons": [
+            "OPINION_OR_ADVICE"
+          ],
+          "entities": {
+            "events": [],
+            "locations": [],
+            "dates": [],
+            "persons": [],
+            "organizations": [],
+            "numbers": [
+              {
+                "value": 6,
+                "context": "generic"
+              },
+              {
+                "value": 33,
+                "context": "generic"
+              }
+            ],
+            "time_references": [],
+            "religious_references": [
+              "Matthew 6:33"
+            ]
+          },
+          "language": "en",
+          "date_text": null
+        },
+        "reconstructed_claims": [],
+        "normalization": {
+          "text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "kept_lines": [
+            {
+              "line_index": 0,
+              "raw_text": "VAL THOR @",
+              "normalized_text": "VAL THOR @",
+              "quality_score": 52.0
+            },
+            {
+              "line_index": 1,
+              "raw_text": "@CMDRVALTHOR",
+              "normalized_text": "@CMDRVALTHOR",
+              "quality_score": 55.5
+            },
+            {
+              "line_index": 2,
+              "raw_text": "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+              "normalized_text": "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+              "quality_score": 79.6
+            },
+            {
+              "line_index": 3,
+              "raw_text": "you didn't see this. | said the world needs God now, more than ever!",
+              "normalized_text": "you didn't see this. | said the world needs God now, more than ever!",
+              "quality_score": 77.4
+            },
+            {
+              "line_index": 4,
+              "raw_text": "Amen.",
+              "normalized_text": "Amen.",
+              "quality_score": 52.6
+            },
+            {
+              "line_index": 5,
+              "raw_text": "Matthew 6:33 “But seek ye first the kingdom of God, and his",
+              "normalized_text": "Matthew 6:33 “But seek ye first the kingdom of God, and his",
+              "quality_score": 75.1
+            },
+            {
+              "line_index": 6,
+              "raw_text": "righteousness; and all these things shall be added unto you.”",
+              "normalized_text": "righteousness; and all these things shall be added unto you.”",
+              "quality_score": 79.2
+            },
+            {
+              "line_index": 7,
+              "raw_text": "১ 1:58 PM Oct.28202498172.6K Views)",
+              "normalized_text": "১ 1:58 PM Oct.28202498172.6K Views)",
+              "quality_score": 59.8
+            },
+            {
+              "line_index": 8,
+              "raw_text": "৬/১-71101২ @ a",
+              "normalized_text": "৬/১-71101২ @ a",
+              "quality_score": 41.0
+            },
+            {
+              "line_index": 9,
+              "raw_text": "fAmeny",
+              "normalized_text": "fAmeny",
+              "quality_score": 58.1
+            },
+            {
+              "line_index": 10,
+              "raw_text": "Veo @ 3 Ao! /",
+              "normalized_text": "Veo @ 3 Ao! /",
+              "quality_score": 48.0
+            },
+            {
+              "line_index": 11,
+              "raw_text": "Shs ee f ৮১৮ :",
+              "normalized_text": "Shs ee f ৮১৮ :",
+              "quality_score": 58.7
+            },
+            {
+              "line_index": 12,
+              "raw_text": "“ ২১২ তা",
+              "normalized_text": "“ ২১২ তা",
+              "quality_score": 39.0
+            },
+            {
+              "line_index": 13,
+              "raw_text": "ফির",
+              "normalized_text": "ফির",
+              "quality_score": 39.4
+            },
+            {
+              "line_index": 14,
+              "raw_text": "মাক",
+              "normalized_text": "মাক",
+              "quality_score": 39.4
+            },
+            {
+              "line_index": 15,
+              "raw_text": "he",
+              "normalized_text": "he",
+              "quality_score": 56.7
+            },
+            {
+              "line_index": 16,
+              "raw_text": "V7",
+              "normalized_text": "V7",
+              "quality_score": 56.4
+            },
+            {
+              "line_index": 17,
+              "raw_text": "আজিজ",
+              "normalized_text": "আজিজ",
+              "quality_score": 44.0
+            },
+            {
+              "line_index": 18,
+              "raw_text": "৮.৯",
+              "normalized_text": "৮.৯",
+              "quality_score": 28.0
+            },
+            {
+              "line_index": 19,
+              "raw_text": "৬74",
+              "normalized_text": "৬74",
+              "quality_score": 56.0
+            },
+            {
+              "line_index": 20,
+              "raw_text": "NA",
+              "normalized_text": "NA",
+              "quality_score": 56.7
+            },
+            {
+              "line_index": 21,
+              "raw_text": "at",
+              "normalized_text": "at",
+              "quality_score": 56.7
+            },
+            {
+              "line_index": 22,
+              "raw_text": "MAN",
+              "normalized_text": "MAN",
+              "quality_score": 57.0
+            }
+          ],
+          "rejected_lines": []
+        },
+        "claim_extraction_reliable": true,
+        "text_presence": "CONFIRMED",
+        "claim_extraction_reason": null
+      },
+      "routing_reason": "FORENSICS_REQUIRES_CROSSREF: UNCERTAIN (41.0%)",
+      "modules": {
+        "ocr": "complete",
+        "transcription": "not_applicable",
+        "claim_extraction": "no_fact_checkable_claims",
+        "external_verification": "not_applicable",
+        "cheapfake_analysis": "ok",
+        "visual_similarity": "NOT_CHECKED"
+      },
+      "analysis_summary": {
+        "claims_found": 0,
+        "ocr_claim_candidates_before_filtering": 5,
+        "reliable_claims_after_filtering": 0,
+        "claims_filtered_as_noise_or_duplicates": 5,
+        "fact_checkable_claims_checked": 0,
+        "external_searches_performed": 0,
+        "routed_queries": 0,
+        "primary_claim_found": false,
+        "external_evidence_found": false,
+        "search_status": "NOT_CHECKED",
+        "cheapfake_flags_found": 1,
+        "visual_similarity_verdict": "NOT_CHECKED"
+      },
+      "ready_for_next_agent": true,
+      "processed_at": "2026-11-28T18:10:50.060918+00:00"
+    }
+  },
+  "timing_ms": {
+    "ingestor": 1942.09,
+    "provenance": 236.61,
+    "forensics": 2455.3,
+    "cross_reference": 5574.69,
+    "total": 10213.93
+  },
+  "final_decision": {
+    "category": "Needs Review",
+    "confidence": "Low",
+    "likelihood": {
+      "authentic": 46,
+      "manipulated": 29,
+      "misleading_context": 25
+    },
+    "display": {
+      "label": "Needs Review",
+      "color": "yellow"
+    },
+    "decision_reasons": [
+      "Available evidence does not establish media authenticity or strong manipulation; unknown remains neutral."
+    ],
+    "reasons": [
+      "Available evidence does not establish media authenticity or strong manipulation; unknown remains neutral."
+    ],
+    "supporting_evidence": [],
+    "negative_evidence": [
+      "Forensic negative finding: No frequency-domain anomaly was detected by the completed checks"
+    ],
+    "warnings": [
+      "No C2PA provenance metadata was found; absence is neutral.",
+      "Context remains unresolved; missing claims or search results establish neither truth nor falsity.",
+      "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried.",
+      "Error Level Analysis (compression consistency): NOT_APPLICABLE — ela not_applicable; no clean evidence was inferred.",
+      "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+      "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+      "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+      "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions.",
+      "Forensics module ela: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module face_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module ai_heuristics: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module hand_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Cross-reference module ocr: complete; missing coverage remains neutral.",
+      "Cross-reference module transcription: not_applicable; missing coverage remains neutral.",
+      "Cross-reference module claim_extraction: no_fact_checkable_claims; missing coverage remains neutral.",
+      "Cross-reference module external_verification: not_applicable; missing coverage remains neutral.",
+      "Cross-reference module visual_similarity: NOT_CHECKED; missing coverage remains neutral.",
+      "Likelihood values are an evidence distribution, not calibrated probabilities."
+    ],
+    "media_authenticity_assessment": {
+      "status": "INCONCLUSIVE",
+      "confidence": "Low",
+      "reason": "No decisive provenance or forensic evidence establishes media authenticity."
+    },
+    "claim_context_assessment": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": "Low",
+      "reason": "No claim was verified or contradicted with sufficient trusted evidence."
+    },
+    "agent_summary": {
+      "ingestor": {
+        "available": true,
+        "status": "success",
+        "media_type": "image",
+        "input_type": "local_file",
+        "image_info": {
+          "detected_format": "PNG",
+          "width": 1400,
+          "height": 1845,
+          "frame_count": 1
+        },
+        "file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "source_file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "normalized_file_hash": "534edffdaf104895fe0a4f49f496630873f8b7282554b5ca814113908a06e6c0",
+        "normalized_file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+        "ready_for_next_agent": true
+      },
+      "provenance": {
+        "available": true,
+        "status": "success",
+        "c2pa": {
+          "c2pa_present": false,
+          "c2pa_valid": false,
+          "c2pa_status": "NO_C2PA",
+          "presence_status": "MISSING",
+          "verification_status": "NOT_CHECKED",
+          "c2pa_issuer": null,
+          "c2pa_timestamp": null,
+          "c2pa_claims": [],
+          "sdk_validation_state": null,
+          "signature_valid": false,
+          "asset_binding_valid": false,
+          "credential_trusted": false,
+          "applicable_verification": false,
+          "validation_failures": [],
+          "execution_state": "DID_NOT_RUN",
+          "trust_status": "NOT_CHECKED",
+          "generative_ai_declared": false,
+          "generative_ai_assertions": [],
+          "note": "No C2PA manifest found. This is a weak/neutral provenance signal, not evidence that the image is manipulated."
+        },
+        "integrity_check": {
+          "recomputed_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+          "ingestor_reported_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+          "hash_mismatch": false
+        },
+        "metadata_summary": {
+          "media_type": "image",
+          "software_or_encoder": null,
+          "camera_make": null,
+          "camera_model": null,
+          "dimensions": {
+            "width": 1400,
+            "height": 1845
+          },
+          "source_format": "PNG",
+          "extraction_method": "exif/exifread",
+          "total_flags_raised": 1
+        },
+        "provenance_confidence": "LOW"
+      },
+      "forensics": {
+        "available": true,
+        "status": "success",
+        "media_authenticity": "UNCERTAIN",
+        "confidence": 41,
+        "evidence_strength": "NONE",
+        "forensics_score": 85,
+        "evidence": [
+          "No frequency-domain anomaly was detected by the completed checks"
+        ],
+        "all_flags": []
+      },
+      "cross_reference": {
+        "available": true,
+        "status": "completed",
+        "crossref_score": 50,
+        "crossref_note": "CROSSREF_NEUTRAL",
+        "claims_checked": 0,
+        "verified_count": 0,
+        "debunked_count": 0,
+        "modules": {
+          "ocr": "complete",
+          "transcription": "not_applicable",
+          "claim_extraction": "no_fact_checkable_claims",
+          "external_verification": "not_applicable",
+          "cheapfake_analysis": "ok",
+          "visual_similarity": "NOT_CHECKED"
+        },
+        "visual_similarity": {
+          "checked": false,
+          "verdict": "NOT_CHECKED",
+          "flags": [
+            "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight."
+          ],
+          "module_status": "NOT_CHECKED",
+          "reason": "NO_REFERENCE_DATABASE"
+        },
+        "ocr": {
+          "status": "complete",
+          "language": "ben+eng",
+          "selected_language": "ben+eng",
+          "available_languages": [
+            "ben",
+            "eng",
+            "osd"
+          ],
+          "missing_languages": [],
+          "attempts": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 420,
+              "quality_score": 74.9,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n\n@CMDRVALTHOR\n\no\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\n\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\n\nrighteousness; and all these things shall be added unto you.”\n\nমাক\n\nc.”\n\n[এ\n\n;\n\nhe\n\na.\n\nV7\n\nআজিজ\n\n৮.৯\n\n৬74\n\n)\n\na\n\n>\n\nপা\n\n—\n\nNA\n\n৯\n\na\n\nat\n\nMAN\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 375,
+              "quality_score": 76.1,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "৬/১-71101২ @ a\n\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this$] said the world needs God now’more than ever!\nfAmeny\nMatthew, 6:33, But seek ye first the kingdom of God¥and his\nrighteousness; and all these things shall be added unto you.\n\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\n১ 1:58 PM Oct.28202498172.6K Views)"
+            }
+          ],
+          "passes": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 420,
+              "quality_score": 74.9,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n\n@CMDRVALTHOR\n\no\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\n\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\n\nrighteousness; and all these things shall be added unto you.”\n\nমাক\n\nc.”\n\n[এ\n\n;\n\nhe\n\na.\n\nV7\n\nআজিজ\n\n৮.৯\n\n৬74\n\n)\n\na\n\n>\n\nপা\n\n—\n\nNA\n\n৯\n\na\n\nat\n\nMAN\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 375,
+              "quality_score": 76.1,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "৬/১-71101২ @ a\n\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this$] said the world needs God now’more than ever!\nfAmeny\nMatthew, 6:33, But seek ye first the kingdom of God¥and his\nrighteousness; and all these things shall be added unto you.\n\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\n১ 1:58 PM Oct.28202498172.6K Views)"
+            }
+          ],
+          "quality_score": 75.9,
+          "coverage": {
+            "bangla_coverage": 7.3,
+            "english_coverage": 76.4
+          },
+          "text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "normalized_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "reconstructed_headline": "Please keep North Carolina andjlennessee in your prayers: Don't act like you didn't see this. | said the world needs God now, more than ever! Matthew 6:33 “But seek ye first the kingdom of God, and his",
+          "headline_reconstruction": {
+            "text": "Please keep North Carolina andjlennessee in your prayers: Don't act like you didn't see this. | said the world needs God now, more than ever! Matthew 6:33 “But seek ye first the kingdom of God, and his",
+            "status": "INCOMPLETE",
+            "source_lines": [
+              "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+              "you didn't see this. | said the world needs God now, more than ever!",
+              "Matthew 6:33 “But seek ye first the kingdom of God, and his"
+            ],
+            "reasons": [
+              "OPINION_OR_ADVICE"
+            ],
+            "entities": {
+              "events": [],
+              "locations": [],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [
+                {
+                  "value": 6,
+                  "context": "generic"
+                },
+                {
+                  "value": 33,
+                  "context": "generic"
+                }
+              ],
+              "time_references": [],
+              "religious_references": [
+                "Matthew 6:33"
+              ]
+            },
+            "language": "en",
+            "date_text": null
+          },
+          "reconstructed_claims": [],
+          "normalization": {
+            "text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+            "kept_lines": [
+              {
+                "line_index": 0,
+                "raw_text": "VAL THOR @",
+                "normalized_text": "VAL THOR @",
+                "quality_score": 52.0
+              },
+              {
+                "line_index": 1,
+                "raw_text": "@CMDRVALTHOR",
+                "normalized_text": "@CMDRVALTHOR",
+                "quality_score": 55.5
+              },
+              {
+                "line_index": 2,
+                "raw_text": "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+                "normalized_text": "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+                "quality_score": 79.6
+              },
+              {
+                "line_index": 3,
+                "raw_text": "you didn't see this. | said the world needs God now, more than ever!",
+                "normalized_text": "you didn't see this. | said the world needs God now, more than ever!",
+                "quality_score": 77.4
+              },
+              {
+                "line_index": 4,
+                "raw_text": "Amen.",
+                "normalized_text": "Amen.",
+                "quality_score": 52.6
+              },
+              {
+                "line_index": 5,
+                "raw_text": "Matthew 6:33 “But seek ye first the kingdom of God, and his",
+                "normalized_text": "Matthew 6:33 “But seek ye first the kingdom of God, and his",
+                "quality_score": 75.1
+              },
+              {
+                "line_index": 6,
+                "raw_text": "righteousness; and all these things shall be added unto you.”",
+                "normalized_text": "righteousness; and all these things shall be added unto you.”",
+                "quality_score": 79.2
+              },
+              {
+                "line_index": 7,
+                "raw_text": "১ 1:58 PM Oct.28202498172.6K Views)",
+                "normalized_text": "১ 1:58 PM Oct.28202498172.6K Views)",
+                "quality_score": 59.8
+              },
+              {
+                "line_index": 8,
+                "raw_text": "৬/১-71101২ @ a",
+                "normalized_text": "৬/১-71101২ @ a",
+                "quality_score": 41.0
+              },
+              {
+                "line_index": 9,
+                "raw_text": "fAmeny",
+                "normalized_text": "fAmeny",
+                "quality_score": 58.1
+              },
+              {
+                "line_index": 10,
+                "raw_text": "Veo @ 3 Ao! /",
+                "normalized_text": "Veo @ 3 Ao! /",
+                "quality_score": 48.0
+              },
+              {
+                "line_index": 11,
+                "raw_text": "Shs ee f ৮১৮ :",
+                "normalized_text": "Shs ee f ৮১৮ :",
+                "quality_score": 58.7
+              },
+              {
+                "line_index": 12,
+                "raw_text": "“ ২১২ তা",
+                "normalized_text": "“ ২১২ তা",
+                "quality_score": 39.0
+              },
+              {
+                "line_index": 13,
+                "raw_text": "ফির",
+                "normalized_text": "ফির",
+                "quality_score": 39.4
+              },
+              {
+                "line_index": 14,
+                "raw_text": "মাক",
+                "normalized_text": "মাক",
+                "quality_score": 39.4
+              },
+              {
+                "line_index": 15,
+                "raw_text": "he",
+                "normalized_text": "he",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 16,
+                "raw_text": "V7",
+                "normalized_text": "V7",
+                "quality_score": 56.4
+              },
+              {
+                "line_index": 17,
+                "raw_text": "আজিজ",
+                "normalized_text": "আজিজ",
+                "quality_score": 44.0
+              },
+              {
+                "line_index": 18,
+                "raw_text": "৮.৯",
+                "normalized_text": "৮.৯",
+                "quality_score": 28.0
+              },
+              {
+                "line_index": 19,
+                "raw_text": "৬74",
+                "normalized_text": "৬74",
+                "quality_score": 56.0
+              },
+              {
+                "line_index": 20,
+                "raw_text": "NA",
+                "normalized_text": "NA",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 21,
+                "raw_text": "at",
+                "normalized_text": "at",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 22,
+                "raw_text": "MAN",
+                "normalized_text": "MAN",
+                "quality_score": 57.0
+              }
+            ],
+            "rejected_lines": []
+          },
+          "claim_extraction_reliable": true,
+          "text_presence": "CONFIRMED",
+          "claim_extraction_reason": null
+        },
+        "claim_results": [],
+        "sources_used": []
+      }
+    },
+    "agent_outputs": {
+      "ingestor": {
+        "status": "success",
+        "processed_at": "2026-11-29T00:10:41.785915",
+        "input_type": "local_file",
+        "media_type": "image",
+        "canonical_format": "png",
+        "file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "normalized_file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+        "source_file_path": "E:\\Final project\\true-lens-final-image\\carson-screenshot8_0.png",
+        "downloaded_file_path": "E:\\Final project\\true-lens-final-image\\carson-screenshot8_0.png",
+        "source_file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "normalized_file_hash": "534edffdaf104895fe0a4f49f496630873f8b7282554b5ca814113908a06e6c0",
+        "image_info": {
+          "detected_format": "PNG",
+          "width": 1400,
+          "height": 1845,
+          "frame_count": 1
+        },
+        "ready_for_next_agent": true
+      },
+      "provenance": {
+        "status": "success",
+        "processed_at": "2026-11-29T00:10:42.025873",
+        "agent": "provenance",
+        "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+        "source_file_path": "E:\\Final project\\true-lens-final-image\\carson-screenshot8_0.png",
+        "media_type": "image",
+        "file_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "metadata": {
+          "raw": {
+            "_source_format": "PNG",
+            "_dimensions": {
+              "width": 1400,
+              "height": 1845
+            },
+            "_xmp_detected": false,
+            "_iptc_detected": false
+          },
+          "flags": [
+            "NO_EXIF: Image has no EXIF data at all"
+          ],
+          "exif_status": "MISSING",
+          "xmp_status": "MISSING",
+          "iptc_status": "MISSING",
+          "thumbnail_status": "NOT_APPLICABLE"
+        },
+        "c2pa": {
+          "c2pa_present": false,
+          "c2pa_valid": false,
+          "c2pa_status": "NO_C2PA",
+          "presence_status": "MISSING",
+          "verification_status": "NOT_CHECKED",
+          "c2pa_issuer": null,
+          "c2pa_timestamp": null,
+          "c2pa_claims": [],
+          "sdk_validation_state": null,
+          "signature_valid": false,
+          "asset_binding_valid": false,
+          "credential_trusted": false,
+          "applicable_verification": false,
+          "validation_failures": [],
+          "execution_state": "DID_NOT_RUN",
+          "trust_status": "NOT_CHECKED",
+          "generative_ai_declared": false,
+          "generative_ai_assertions": [],
+          "note": "No C2PA manifest found. This is a weak/neutral provenance signal, not evidence that the image is manipulated."
+        },
+        "hash_lookup": {
+          "hash_match": false,
+          "verdict": "NOT_CHECKED",
+          "source": null,
+          "detail": "External hash database lookup is not implemented in this build",
+          "source_layer": "external"
+        },
+        "provenance_score": 50,
+        "provenance_confidence": "LOW",
+        "provenance_reasoning": [
+          "NO_C2PA:No C2PA Content Credentials were found.This is only a weak negative signal because most online videoscurrently do not contain C2PA manifests.",
+          "HASH_UNKNOWN: No prior record in internal database (external lookup not implemented)",
+          "HASH_INTEGRITY_OK: Recomputed hash matches Ingestor Agent's reported hash",
+          "METADATA_FLAG [LOW_CONFIDENCE]: NO_EXIF: Image has no EXIF data at all"
+        ],
+        "chain_of_custody_established": false,
+        "metadata_summary": {
+          "media_type": "image",
+          "software_or_encoder": null,
+          "camera_make": null,
+          "camera_model": null,
+          "dimensions": {
+            "width": 1400,
+            "height": 1845
+          },
+          "source_format": "PNG",
+          "extraction_method": "exif/exifread",
+          "total_flags_raised": 1
+        },
+        "confidence_breakdown": {
+          "HIGH_CONFIDENCE": [],
+          "MEDIUM_CONFIDENCE": [],
+          "LOW_CONFIDENCE": [
+            "NO_EXIF: Image has no EXIF data at all"
+          ]
+        },
+        "integrity_check": {
+          "recomputed_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+          "ingestor_reported_hash": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+          "hash_mismatch": false
+        },
+        "hash_recomputed": "dd6351e0d6b59732cd9fb988c1db78926d66ade05673ffcf2c9a727356e2f903",
+        "hash_matches_ingestor": true,
+        "analysis_notes": [
+          "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried."
+        ],
+        "ready_for_next_agent": true
+      },
+      "forensics": {
+        "status": "success",
+        "processed_at": "2026-11-29T00:10:44.478604",
+        "agent": "forensics",
+        "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+        "media_type": "image",
+        "media_authenticity": "UNCERTAIN",
+        "confidence": 41,
+        "evidence_strength": "NONE",
+        "forensics_score": 85,
+        "evidence": [
+          "No frequency-domain anomaly was detected by the completed checks"
+        ],
+        "recommended_next_step": "SEND_TO_CROSS_REFERENCE",
+        "explainability": [
+          {
+            "feature_checked": "Error Level Analysis (compression consistency)",
+            "result": "ela not_applicable",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          },
+          {
+            "feature_checked": "Noise & frequency-domain analysis",
+            "result": "No frequency-domain anomaly was detected by the completed checks",
+            "confidence": 55,
+            "contribution_to_score": 0,
+            "execution_state": "RAN_AND_FOUND_NOTHING"
+          },
+          {
+            "feature_checked": "Face artifact / deepfake detector",
+            "result": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          },
+          {
+            "feature_checked": "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting)",
+            "result": "ai_heuristics not_applicable",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          },
+          {
+            "feature_checked": "Hand/finger artifact heuristic",
+            "result": "hand_artifacts not_applicable",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          }
+        ],
+        "analysis_limitations": [
+          "Error Level Analysis (compression consistency): NOT_APPLICABLE — ela not_applicable; no clean evidence was inferred.",
+          "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+          "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+          "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+          "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions."
+        ],
+        "score_reasoning": [
+          "AUTHENTICITY_DOWNGRADE: Heuristic checks alone cannot establish image authenticity; no verified positive provenance was available.",
+          "CORROBORATION_DOWNGRADE: forensics_score=85 was in the AUTHENTIC band, but 0 independent evidence dimension(s) showed real findings together (), so the verdict was downgraded to UNCERTAIN rather than reported as AUTHENTIC."
+        ],
+        "raw_findings": {
+          "ela": {
+            "flags": [],
+            "module_status": "not_applicable",
+            "ela_module_applicable": false,
+            "source_format": "PNG",
+            "clean_evidence_confidence": 0,
+            "clean_evidence_text": "ELA is NOT_APPLICABLE to source format PNG. No ELA evidence or score penalty was produced."
+          },
+          "content_classification": {
+            "content_type": "DOCUMENT_OR_LAYOUT",
+            "asset_type": "COMPOSITE_GRAPHIC",
+            "document_like": true,
+            "text_row_candidates": 64,
+            "rectangular_region_candidates": 10,
+            "threshold_foreground_density": 0.0917,
+            "text_row_coverage": 0.1516,
+            "classification_reasons": [
+              "DENSE_TEXT_ROW_STRUCTURE"
+            ],
+            "module_status": "ok"
+          },
+          "noise_frequency": {
+            "noise_std": 7.722,
+            "noise_mean": 2.295,
+            "fft_freq_ratio": 1.834,
+            "flags": [],
+            "module_status": "ok",
+            "clean_evidence_text": "No frequency-domain anomaly was detected by the completed checks",
+            "clean_evidence_confidence": 55
+          },
+          "face_artifacts": {
+            "faces_found": 0,
+            "face_boxes": [],
+            "flags": [],
+            "module_status": "not_applicable",
+            "clean_evidence_text": "Face-artifact analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+            "clean_evidence_confidence": 0,
+            "skip_reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+          },
+          "ai_heuristics": {
+            "metrics": {},
+            "flags": [],
+            "module_status": "not_applicable",
+            "content_context": {
+              "content_type": "DOCUMENT_OR_LAYOUT",
+              "asset_type": "COMPOSITE_GRAPHIC",
+              "document_like": true,
+              "text_row_candidates": 64,
+              "rectangular_region_candidates": 10,
+              "threshold_foreground_density": 0.0917,
+              "text_row_coverage": 0.1516,
+              "classification_reasons": [
+                "DENSE_TEXT_ROW_STRUCTURE"
+              ],
+              "module_status": "ok"
+            },
+            "not_applicable_checks": [
+              "FACE_AND_SCENE_AI_HEURISTICS: NOT_APPLICABLE to document, screenshot, collage, poster, or multi-panel layout content"
+            ]
+          },
+          "hand_artifacts": {
+            "flags": [],
+            "module_status": "not_applicable",
+            "clean_evidence_text": "Hand analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+            "clean_evidence_confidence": 0
+          }
+        },
+        "module_execution": {
+          "ela": {
+            "status": "not_applicable",
+            "reason": null
+          },
+          "content_classification": {
+            "status": "ok",
+            "reason": null
+          },
+          "noise_frequency": {
+            "status": "ok",
+            "reason": null
+          },
+          "face_artifacts": {
+            "status": "not_applicable",
+            "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+          },
+          "ai_heuristics": {
+            "status": "not_applicable",
+            "reason": null
+          },
+          "hand_artifacts": {
+            "status": "not_applicable",
+            "reason": null
+          }
+        },
+        "modules_not_run": [
+          {
+            "module": "ela",
+            "status": "not_applicable",
+            "reason": null
+          },
+          {
+            "module": "face_artifacts",
+            "status": "not_applicable",
+            "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+          },
+          {
+            "module": "ai_heuristics",
+            "status": "not_applicable",
+            "reason": null
+          },
+          {
+            "module": "hand_artifacts",
+            "status": "not_applicable",
+            "reason": null
+          }
+        ],
+        "all_flags": [],
+        "total_flags_found": 0,
+        "ready_for_next_agent": true
+      },
+      "cross_reference": {
+        "status": "completed",
+        "agent": "cross_reference",
+        "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-xg7kzcrx\\canonical_image_dd6351e0d6b59732.png",
+        "media_type": "image",
+        "crossref_score": 50,
+        "crossref_note": "CROSSREF_NEUTRAL",
+        "crossref_score_reasoning": [
+          "CROSSREF_NEUTRAL: No fact-checkable claims were checked — scored as neutral (50).",
+          "VISUAL_SIMILARITY_NEUTRAL: Visual similarity was not checked against a populated database; no score impact."
+        ],
+        "claims_checked": 0,
+        "claim_results": [],
+        "verified_count": 0,
+        "debunked_count": 0,
+        "unverified_count": 0,
+        "sources_used": [],
+        "source_results": [],
+        "sources": [],
+        "search_status": "NOT_CHECKED",
+        "external_searches_performed": 0,
+        "routed_queries": 0,
+        "provider_diagnostics": {
+          "duckduckgo": {
+            "configured": true,
+            "status": "NOT_APPLICABLE"
+          },
+          "google_factcheck": {
+            "configured": false,
+            "status": "NOT_APPLICABLE"
+          },
+          "news_api": {
+            "configured": false,
+            "status": "NOT_APPLICABLE"
+          }
+        },
+        "reasoning": [
+          "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+          "NO_FACTUAL_CLAIM_EXTRACTED: No fact-checkable factual claim was extracted from available OCR/transcript text. Opinion, advice, and rhetorical statements are excluded from external verification. See visual_similarity for the independent perceptual-hash check.",
+          "CAPTION_LACKS_CONTEXT: Text appears primarily emotional/religious and contains no identifiable factual event."
+        ],
+        "flags": [
+          "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+          "NO_FACTUAL_CLAIM_EXTRACTED: No fact-checkable factual claim was extracted from available OCR/transcript text. Opinion, advice, and rhetorical statements are excluded from external verification. See visual_similarity for the independent perceptual-hash check.",
+          "CAPTION_LACKS_CONTEXT: Text appears primarily emotional/religious and contains no identifiable factual event."
+        ],
+        "cheapfake_analysis": {
+          "cheapfake_phrases_found": [],
+          "extraordinary_claim_detected": false,
+          "old_dates_in_text": [],
+          "stale_media_language_found": [],
+          "caption_lacks_context": true,
+          "ocr_transcript_mismatches": [],
+          "flags": [
+            "CAPTION_LACKS_CONTEXT: Text appears primarily emotional/religious and contains no identifiable factual event."
+          ]
+        },
+        "visual_similarity": {
+          "checked": false,
+          "verdict": "NOT_CHECKED",
+          "flags": [
+            "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight."
+          ],
+          "module_status": "NOT_CHECKED",
+          "reason": "NO_REFERENCE_DATABASE"
+        },
+        "publisher": {
+          "detected": false,
+          "name": null,
+          "domain": null,
+          "confidence": "NONE",
+          "method": "NO_RELIABLE_PUBLISHER_CLUE",
+          "evidence": [],
+          "note": "No exact configured publisher branding token was recovered from OCR."
+        },
+        "source_matches": [],
+        "image_matches": [],
+        "ocr_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+        "transcript": "",
+        "language_detected": "bn+en",
+        "ocr": {
+          "status": "complete",
+          "language": "ben+eng",
+          "selected_language": "ben+eng",
+          "available_languages": [
+            "ben",
+            "eng",
+            "osd"
+          ],
+          "missing_languages": [],
+          "attempts": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 420,
+              "quality_score": 74.9,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n\n@CMDRVALTHOR\n\no\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\n\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\n\nrighteousness; and all these things shall be added unto you.”\n\nমাক\n\nc.”\n\n[এ\n\n;\n\nhe\n\na.\n\nV7\n\nআজিজ\n\n৮.৯\n\n৬74\n\n)\n\na\n\n>\n\nপা\n\n—\n\nNA\n\n৯\n\na\n\nat\n\nMAN\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 375,
+              "quality_score": 76.1,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "৬/১-71101২ @ a\n\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this$] said the world needs God now’more than ever!\nfAmeny\nMatthew, 6:33, But seek ye first the kingdom of God¥and his\nrighteousness; and all these things shall be added unto you.\n\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\n১ 1:58 PM Oct.28202498172.6K Views)"
+            }
+          ],
+          "passes": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 420,
+              "quality_score": 74.9,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n\n@CMDRVALTHOR\n\no\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\n\nyou didn't see this. | said the world needs God now, more than ever!\n\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\n\nrighteousness; and all these things shall be added unto you.”\n\nমাক\n\nc.”\n\n[এ\n\n;\n\nhe\n\na.\n\nV7\n\nআজিজ\n\n৮.৯\n\n৬74\n\n)\n\na\n\n>\n\nপা\n\n—\n\nNA\n\n৯\n\na\n\nat\n\nMAN\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 333,
+              "quality_score": 78.0,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "VAL THOR @\n@CMDRVALTHOR\n\nPlease keep North Carolina and Tennessee in your prayers. Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\n\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n\n1:58 PM - Oct 2, 2024 - 172.6K Views"
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 375,
+              "quality_score": 76.1,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "৬/১-71101২ @ a\n\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this$] said the world needs God now’more than ever!\nfAmeny\nMatthew, 6:33, But seek ye first the kingdom of God¥and his\nrighteousness; and all these things shall be added unto you.\n\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\n১ 1:58 PM Oct.28202498172.6K Views)"
+            }
+          ],
+          "quality_score": 75.9,
+          "coverage": {
+            "bangla_coverage": 7.3,
+            "english_coverage": 76.4
+          },
+          "text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "raw_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "normalized_text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+          "reconstructed_headline": "Please keep North Carolina andjlennessee in your prayers: Don't act like you didn't see this. | said the world needs God now, more than ever! Matthew 6:33 “But seek ye first the kingdom of God, and his",
+          "headline_reconstruction": {
+            "text": "Please keep North Carolina andjlennessee in your prayers: Don't act like you didn't see this. | said the world needs God now, more than ever! Matthew 6:33 “But seek ye first the kingdom of God, and his",
+            "status": "INCOMPLETE",
+            "source_lines": [
+              "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+              "you didn't see this. | said the world needs God now, more than ever!",
+              "Matthew 6:33 “But seek ye first the kingdom of God, and his"
+            ],
+            "reasons": [
+              "OPINION_OR_ADVICE"
+            ],
+            "entities": {
+              "events": [],
+              "locations": [],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [
+                {
+                  "value": 6,
+                  "context": "generic"
+                },
+                {
+                  "value": 33,
+                  "context": "generic"
+                }
+              ],
+              "time_references": [],
+              "religious_references": [
+                "Matthew 6:33"
+              ]
+            },
+            "language": "en",
+            "date_text": null
+          },
+          "reconstructed_claims": [],
+          "normalization": {
+            "text": "VAL THOR @\n@CMDRVALTHOR\nPlease keep North Carolina andjlennessee in your prayers: Don't act like\nyou didn't see this. | said the world needs God now, more than ever!\nAmen.\nMatthew 6:33 “But seek ye first the kingdom of God, and his\nrighteousness; and all these things shall be added unto you.”\n১ 1:58 PM Oct.28202498172.6K Views)\n৬/১-71101২ @ a\nfAmeny\nVeo @ 3 Ao! /\nShs ee f ৮১৮ :\n“ ২১২ তা\nফির\nমাক\nhe\nV7\nআজিজ\n৮.৯\n৬74\nNA\nat\nMAN",
+            "kept_lines": [
+              {
+                "line_index": 0,
+                "raw_text": "VAL THOR @",
+                "normalized_text": "VAL THOR @",
+                "quality_score": 52.0
+              },
+              {
+                "line_index": 1,
+                "raw_text": "@CMDRVALTHOR",
+                "normalized_text": "@CMDRVALTHOR",
+                "quality_score": 55.5
+              },
+              {
+                "line_index": 2,
+                "raw_text": "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+                "normalized_text": "Please keep North Carolina andjlennessee in your prayers: Don't act like",
+                "quality_score": 79.6
+              },
+              {
+                "line_index": 3,
+                "raw_text": "you didn't see this. | said the world needs God now, more than ever!",
+                "normalized_text": "you didn't see this. | said the world needs God now, more than ever!",
+                "quality_score": 77.4
+              },
+              {
+                "line_index": 4,
+                "raw_text": "Amen.",
+                "normalized_text": "Amen.",
+                "quality_score": 52.6
+              },
+              {
+                "line_index": 5,
+                "raw_text": "Matthew 6:33 “But seek ye first the kingdom of God, and his",
+                "normalized_text": "Matthew 6:33 “But seek ye first the kingdom of God, and his",
+                "quality_score": 75.1
+              },
+              {
+                "line_index": 6,
+                "raw_text": "righteousness; and all these things shall be added unto you.”",
+                "normalized_text": "righteousness; and all these things shall be added unto you.”",
+                "quality_score": 79.2
+              },
+              {
+                "line_index": 7,
+                "raw_text": "১ 1:58 PM Oct.28202498172.6K Views)",
+                "normalized_text": "১ 1:58 PM Oct.28202498172.6K Views)",
+                "quality_score": 59.8
+              },
+              {
+                "line_index": 8,
+                "raw_text": "৬/১-71101২ @ a",
+                "normalized_text": "৬/১-71101২ @ a",
+                "quality_score": 41.0
+              },
+              {
+                "line_index": 9,
+                "raw_text": "fAmeny",
+                "normalized_text": "fAmeny",
+                "quality_score": 58.1
+              },
+              {
+                "line_index": 10,
+                "raw_text": "Veo @ 3 Ao! /",
+                "normalized_text": "Veo @ 3 Ao! /",
+                "quality_score": 48.0
+              },
+              {
+                "line_index": 11,
+                "raw_text": "Shs ee f ৮১৮ :",
+                "normalized_text": "Shs ee f ৮১৮ :",
+                "quality_score": 58.7
+              },
+              {
+                "line_index": 12,
+                "raw_text": "“ ২১২ তা",
+                "normalized_text": "“ ২১২ তা",
+                "quality_score": 39.0
+              },
+              {
+                "line_index": 13,
+                "raw_text": "ফির",
+                "normalized_text": "ফির",
+                "quality_score": 39.4
+              },
+              {
+                "line_index": 14,
+                "raw_text": "মাক",
+                "normalized_text": "মাক",
+                "quality_score": 39.4
+              },
+              {
+                "line_index": 15,
+                "raw_text": "he",
+                "normalized_text": "he",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 16,
+                "raw_text": "V7",
+                "normalized_text": "V7",
+                "quality_score": 56.4
+              },
+              {
+                "line_index": 17,
+                "raw_text": "আজিজ",
+                "normalized_text": "আজিজ",
+                "quality_score": 44.0
+              },
+              {
+                "line_index": 18,
+                "raw_text": "৮.৯",
+                "normalized_text": "৮.৯",
+                "quality_score": 28.0
+              },
+              {
+                "line_index": 19,
+                "raw_text": "৬74",
+                "normalized_text": "৬74",
+                "quality_score": 56.0
+              },
+              {
+                "line_index": 20,
+                "raw_text": "NA",
+                "normalized_text": "NA",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 21,
+                "raw_text": "at",
+                "normalized_text": "at",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 22,
+                "raw_text": "MAN",
+                "normalized_text": "MAN",
+                "quality_score": 57.0
+              }
+            ],
+            "rejected_lines": []
+          },
+          "claim_extraction_reliable": true,
+          "text_presence": "CONFIRMED",
+          "claim_extraction_reason": null
+        },
+        "routing_reason": "FORENSICS_REQUIRES_CROSSREF: UNCERTAIN (41.0%)",
+        "modules": {
+          "ocr": "complete",
+          "transcription": "not_applicable",
+          "claim_extraction": "no_fact_checkable_claims",
+          "external_verification": "not_applicable",
+          "cheapfake_analysis": "ok",
+          "visual_similarity": "NOT_CHECKED"
+        },
+        "analysis_summary": {
+          "claims_found": 0,
+          "ocr_claim_candidates_before_filtering": 5,
+          "reliable_claims_after_filtering": 0,
+          "claims_filtered_as_noise_or_duplicates": 5,
+          "fact_checkable_claims_checked": 0,
+          "external_searches_performed": 0,
+          "routed_queries": 0,
+          "primary_claim_found": false,
+          "external_evidence_found": false,
+          "search_status": "NOT_CHECKED",
+          "cheapfake_flags_found": 1,
+          "visual_similarity_verdict": "NOT_CHECKED"
+        },
+        "ready_for_next_agent": true,
+        "processed_at": "2026-11-28T18:10:50.060918+00:00"
+      }
+    },
+    "decision_state": {
+      "ingestor_available": true,
+      "provenance_available": true,
+      "forensics_available": true,
+      "cross_reference_available": true,
+      "strong_provenance_evidence": false,
+      "c2pa_tampered_evidence": false,
+      "c2pa_verification_incomplete": false,
+      "strong_manipulation_evidence": false,
+      "contextual_contradiction": false,
+      "contextual_conflict": false,
+      "verified_context": false,
+      "integrity_valid": true,
+      "official_source_corroboration": false,
+      "source_image_match": false,
+      "baseline_trigger": "NO_DECISIVE_PROVENANCE_FORENSIC_OR_CONTEXTUAL_EVIDENCE",
+      "used_inconclusive_baseline": true,
+      "used_no_evidence_default": false,
+      "evidence_contributions": [
+        {
+          "source": "chain_of_custody",
+          "authentic": 4
+        },
+        {
+          "source": "Noise & frequency-domain analysis",
+          "authentic": 2.75
+        }
+      ]
+    },
+    "is_calibrated_probability": false,
+    "likelihood_note": "Policy-based evidence distribution; values are not calibrated probabilities or percentages of image content.",
+    "ready_for_display": true
+  },
+  "ready_for_display": true
+}

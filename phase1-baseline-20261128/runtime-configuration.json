@@ -1,0 +1,35 @@
+{
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "packages": {
+    "Pillow": "13.0.0",
+    "requests": "2.34.2",
+    "yt-dlp": "2026.11.23",
+    "exifread": "3.5.1",
+    "mutagen": "1.48.1",
+    "numpy": "2.4.6",
+    "opencv-python-headless": "4.14.0.94",
+    "scipy": "1.17.1",
+    "pytesseract": "0.3.13",
+    "ImageHash": "4.3.2",
+    "beautifulsoup4": "4.15.0",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "python-multipart": "0.0.34",
+    "c2pa-python": "0.39.0",
+    "openai-whisper": null,
+    "librosa": null,
+    "spacy": null
+  },
+  "executables": {
+    "tesseract": null,
+    "ffmpeg": "C:\\Users\\hp\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffmpeg.EXE",
+    "ffprobe": "C:\\Users\\hp\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-9.0.2-full_build\\bin\\ffprobe.EXE"
+  },
+  "environment_presence_only": {
+    "GOOGLE_FACTCHECK_API_KEY": false,
+    "NEWS_API_KEY": false,
+    "TRUELENS_CORS_ORIGINS": false,
+    "NEXT_PUBLIC_API_URL": false
+  }
+}

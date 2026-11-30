@@ -1,0 +1,64 @@
+{
+  "chek.jpeg": {
+    "category": "Needs Review",
+    "likelihood": {
+      "authentic": 50,
+      "manipulated": 27,
+      "misleading_context": 23
+    },
+    "evidence_contributions": [
+      {
+        "source": "chain_of_custody",
+        "authentic": 4
+      },
+      {
+        "source": "Error Level Analysis (compression consistency)",
+        "authentic": 3.25
+      },
+      {
+        "source": "Noise & frequency-domain analysis",
+        "authentic": 2.75
+      }
+    ],
+    "crossref_score": 50,
+    "search_status": "SEARCH_FAILED",
+    "external_searches_performed": 3,
+    "modules": {
+      "ocr": "complete",
+      "transcription": "not_applicable",
+      "claim_extraction": "ok",
+      "external_verification": "SEARCH_FAILED",
+      "cheapfake_analysis": "ok",
+      "visual_similarity": "NOT_CHECKED"
+    }
+  },
+  "carson-screenshot8_0.png": {
+    "category": "Needs Review",
+    "likelihood": {
+      "authentic": 46,
+      "manipulated": 29,
+      "misleading_context": 25
+    },
+    "evidence_contributions": [
+      {
+        "source": "chain_of_custody",
+        "authentic": 4
+      },
+      {
+        "source": "Noise & frequency-domain analysis",
+        "authentic": 2.75
+      }
+    ],
+    "crossref_score": 50,
+    "search_status": "NOT_CHECKED",
+    "external_searches_performed": 0,
+    "modules": {
+      "ocr": "complete",
+      "transcription": "not_applicable",
+      "claim_extraction": "no_fact_checkable_claims",
+      "external_verification": "not_applicable",
+      "cheapfake_analysis": "ok",
+      "visual_similarity": "NOT_CHECKED"
+    }
+  }
+}

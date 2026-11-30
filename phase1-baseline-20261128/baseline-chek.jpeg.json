@@ -1,0 +1,2255 @@
+{
+  "status": "completed",
+  "processed_at": "2026-11-28T17:20:14.532389+00:00",
+  "input_type": "local_file",
+  "media_type": "image",
+  "agents": {
+    "ingestor": {
+      "status": "success",
+      "processed_at": "2026-11-28T23:19:57.806067",
+      "input_type": "local_file",
+      "media_type": "image",
+      "canonical_format": "png",
+      "file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+      "normalized_file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+      "source_file_path": "E:\\Final project\\true-lens-final-image\\chek.jpeg",
+      "downloaded_file_path": "E:\\Final project\\true-lens-final-image\\chek.jpeg",
+      "source_file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+      "normalized_file_hash": "5221ae86989d2b0ee17fbeaab71174d0a57211cb20b1ff117daeaafed08e936d",
+      "image_info": {
+        "detected_format": "JPEG",
+        "width": 1080,
+        "height": 1080,
+        "frame_count": 1
+      },
+      "ready_for_next_agent": true
+    },
+    "provenance": {
+      "status": "success",
+      "processed_at": "2026-11-28T23:19:58.193569",
+      "agent": "provenance",
+      "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+      "source_file_path": "E:\\Final project\\true-lens-final-image\\chek.jpeg",
+      "media_type": "image",
+      "file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+      "metadata": {
+        "raw": {
+          "_source_format": "JPEG",
+          "_dimensions": {
+            "width": 1080,
+            "height": 1080
+          },
+          "_xmp_detected": false,
+          "_iptc_detected": false
+        },
+        "flags": [
+          "NO_EXIF: Image has no EXIF data at all",
+          "NO_THUMBNAIL: No embedded EXIF thumbnail found"
+        ],
+        "exif_status": "MISSING",
+        "xmp_status": "MISSING",
+        "iptc_status": "MISSING",
+        "thumbnail_status": "MISSING"
+      },
+      "c2pa": {
+        "c2pa_present": false,
+        "c2pa_valid": false,
+        "c2pa_status": "NO_C2PA",
+        "presence_status": "MISSING",
+        "verification_status": "NOT_CHECKED",
+        "c2pa_issuer": null,
+        "c2pa_timestamp": null,
+        "c2pa_claims": [],
+        "sdk_validation_state": null,
+        "signature_valid": false,
+        "asset_binding_valid": false,
+        "credential_trusted": false,
+        "applicable_verification": false,
+        "validation_failures": [],
+        "execution_state": "DID_NOT_RUN",
+        "trust_status": "NOT_CHECKED",
+        "generative_ai_declared": false,
+        "generative_ai_assertions": [],
+        "note": "No C2PA manifest found. This is a weak/neutral provenance signal, not evidence that the image is manipulated."
+      },
+      "hash_lookup": {
+        "hash_match": false,
+        "verdict": "NOT_CHECKED",
+        "source": null,
+        "detail": "External hash database lookup is not implemented in this build",
+        "source_layer": "external"
+      },
+      "provenance_score": 50,
+      "provenance_confidence": "LOW",
+      "provenance_reasoning": [
+        "NO_C2PA:No C2PA Content Credentials were found.This is only a weak negative signal because most online videoscurrently do not contain C2PA manifests.",
+        "HASH_UNKNOWN: No prior record in internal database (external lookup not implemented)",
+        "HASH_INTEGRITY_OK: Recomputed hash matches Ingestor Agent's reported hash",
+        "METADATA_FLAG [LOW_CONFIDENCE]: NO_EXIF: Image has no EXIF data at all",
+        "METADATA_FLAG [LOW_CONFIDENCE]: NO_THUMBNAIL: No embedded EXIF thumbnail found"
+      ],
+      "chain_of_custody_established": false,
+      "metadata_summary": {
+        "media_type": "image",
+        "software_or_encoder": null,
+        "camera_make": null,
+        "camera_model": null,
+        "dimensions": {
+          "width": 1080,
+          "height": 1080
+        },
+        "source_format": "JPEG",
+        "extraction_method": "exif/exifread",
+        "total_flags_raised": 2
+      },
+      "confidence_breakdown": {
+        "HIGH_CONFIDENCE": [],
+        "MEDIUM_CONFIDENCE": [],
+        "LOW_CONFIDENCE": [
+          "NO_EXIF: Image has no EXIF data at all",
+          "NO_THUMBNAIL: No embedded EXIF thumbnail found"
+        ]
+      },
+      "integrity_check": {
+        "recomputed_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "ingestor_reported_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "hash_mismatch": false
+      },
+      "hash_recomputed": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+      "hash_matches_ingestor": true,
+      "analysis_notes": [
+        "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried."
+      ],
+      "ready_for_next_agent": true
+    },
+    "forensics": {
+      "status": "success",
+      "processed_at": "2026-11-28T23:20:01.336501",
+      "agent": "forensics",
+      "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+      "media_type": "image",
+      "media_authenticity": "UNCERTAIN",
+      "confidence": 49,
+      "evidence_strength": "NONE",
+      "forensics_score": 85,
+      "evidence": [
+        "No significant compression-history anomalies detected",
+        "No frequency-domain anomaly was detected by the completed checks"
+      ],
+      "recommended_next_step": "SEND_TO_CROSS_REFERENCE",
+      "explainability": [
+        {
+          "feature_checked": "Error Level Analysis (compression consistency)",
+          "result": "No significant compression-history anomalies detected",
+          "confidence": 65,
+          "contribution_to_score": 0,
+          "execution_state": "RAN_AND_FOUND_NOTHING"
+        },
+        {
+          "feature_checked": "Noise & frequency-domain analysis",
+          "result": "No frequency-domain anomaly was detected by the completed checks",
+          "confidence": 55,
+          "contribution_to_score": 0,
+          "execution_state": "RAN_AND_FOUND_NOTHING"
+        },
+        {
+          "feature_checked": "Face artifact / deepfake detector",
+          "result": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        },
+        {
+          "feature_checked": "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting)",
+          "result": "ai_heuristics not_applicable",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        },
+        {
+          "feature_checked": "Hand/finger artifact heuristic",
+          "result": "hand_artifacts not_applicable",
+          "confidence": 0,
+          "contribution_to_score": 0,
+          "execution_state": "DID_NOT_RUN"
+        }
+      ],
+      "analysis_limitations": [
+        "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+        "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+        "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+        "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions."
+      ],
+      "score_reasoning": [
+        "AUTHENTICITY_DOWNGRADE: Heuristic checks alone cannot establish image authenticity; no verified positive provenance was available.",
+        "CORROBORATION_DOWNGRADE: forensics_score=85 was in the AUTHENTIC band, but 0 independent evidence dimension(s) showed real findings together (), so the verdict was downgraded to UNCERTAIN rather than reported as AUTHENTIC."
+      ],
+      "raw_findings": {
+        "ela": {
+          "ela_max": 250,
+          "ela_mean": 9.104,
+          "suspicious_region_percent": 2.41,
+          "flags": [],
+          "module_status": "ok",
+          "clean_evidence_text": "No significant compression-history anomalies detected",
+          "clean_evidence_confidence": 65,
+          "ela_module_applicable": true,
+          "source_format": "JPEG"
+        },
+        "content_classification": {
+          "content_type": "DOCUMENT_OR_LAYOUT",
+          "asset_type": "COMPOSITE_GRAPHIC",
+          "document_like": true,
+          "text_row_candidates": 156,
+          "rectangular_region_candidates": 11,
+          "threshold_foreground_density": 0.1917,
+          "text_row_coverage": 0.2254,
+          "classification_reasons": [
+            "DENSE_TEXT_ROW_STRUCTURE",
+            "CORROBORATED_LAYOUT_STRUCTURE"
+          ],
+          "module_status": "ok"
+        },
+        "noise_frequency": {
+          "noise_std": 11.733,
+          "noise_mean": 5.203,
+          "fft_freq_ratio": 1.649,
+          "flags": [],
+          "module_status": "ok",
+          "clean_evidence_text": "No frequency-domain anomaly was detected by the completed checks",
+          "clean_evidence_confidence": 55
+        },
+        "face_artifacts": {
+          "faces_found": 0,
+          "face_boxes": [],
+          "flags": [],
+          "module_status": "not_applicable",
+          "clean_evidence_text": "Face-artifact analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+          "clean_evidence_confidence": 0,
+          "skip_reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+        },
+        "ai_heuristics": {
+          "metrics": {},
+          "flags": [],
+          "module_status": "not_applicable",
+          "content_context": {
+            "content_type": "DOCUMENT_OR_LAYOUT",
+            "asset_type": "COMPOSITE_GRAPHIC",
+            "document_like": true,
+            "text_row_candidates": 156,
+            "rectangular_region_candidates": 11,
+            "threshold_foreground_density": 0.1917,
+            "text_row_coverage": 0.2254,
+            "classification_reasons": [
+              "DENSE_TEXT_ROW_STRUCTURE",
+              "CORROBORATED_LAYOUT_STRUCTURE"
+            ],
+            "module_status": "ok"
+          },
+          "not_applicable_checks": [
+            "FACE_AND_SCENE_AI_HEURISTICS: NOT_APPLICABLE to document, screenshot, collage, poster, or multi-panel layout content"
+          ]
+        },
+        "hand_artifacts": {
+          "flags": [],
+          "module_status": "not_applicable",
+          "clean_evidence_text": "Hand analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+          "clean_evidence_confidence": 0
+        }
+      },
+      "module_execution": {
+        "ela": {
+          "status": "ok",
+          "reason": null
+        },
+        "content_classification": {
+          "status": "ok",
+          "reason": null
+        },
+        "noise_frequency": {
+          "status": "ok",
+          "reason": null
+        },
+        "face_artifacts": {
+          "status": "not_applicable",
+          "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+        },
+        "ai_heuristics": {
+          "status": "not_applicable",
+          "reason": null
+        },
+        "hand_artifacts": {
+          "status": "not_applicable",
+          "reason": null
+        }
+      },
+      "modules_not_run": [
+        {
+          "module": "face_artifacts",
+          "status": "not_applicable",
+          "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+        },
+        {
+          "module": "ai_heuristics",
+          "status": "not_applicable",
+          "reason": null
+        },
+        {
+          "module": "hand_artifacts",
+          "status": "not_applicable",
+          "reason": null
+        }
+      ],
+      "all_flags": [],
+      "total_flags_found": 0,
+      "ready_for_next_agent": true
+    },
+    "cross_reference": {
+      "status": "completed",
+      "agent": "cross_reference",
+      "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+      "media_type": "image",
+      "crossref_score": 50,
+      "crossref_note": "CROSSREF_NEUTRAL",
+      "crossref_score_reasoning": [
+        "CROSSREF_ACTIVE_NEUTRAL: Fact-checkable claims were checked, but checking alone is not supporting evidence — baseline remains neutral (50).",
+        "VISUAL_SIMILARITY_NEUTRAL: Visual similarity was not checked against a populated database; no score impact."
+      ],
+      "claims_checked": 1,
+      "claim_results": [
+        {
+          "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+          "language": "bn",
+          "ocr_confidence": 0.66,
+          "original_ocr_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+          "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+          "source_lines": [
+            "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+          ],
+          "reconstruction_status": "NOT_RECONSTRUCTED",
+          "claim_type": "FACTUAL_CLAIM",
+          "is_fact_checkable": true,
+          "is_primary_claim": false,
+          "categories": [],
+          "matched_entities": {
+            "events": [
+              "লড়াই"
+            ],
+            "locations": [
+              "ঢাকা"
+            ],
+            "dates": [],
+            "persons": [],
+            "organizations": [],
+            "numbers": [],
+            "time_references": [],
+            "religious_references": []
+          },
+          "evidence_sources": [],
+          "evidence_comparisons": [],
+          "search_queries": [
+            "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "লড়াই ঢাকা"
+          ],
+          "search_trace": [
+            {
+              "query": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "status": "SEARCH_FAILED",
+              "requests_made": 2,
+              "results": [],
+              "error": null
+            },
+            {
+              "query": "লড়াই ঢাকা",
+              "status": "SEARCH_FAILED",
+              "requests_made": 0,
+              "results": [],
+              "error": null
+            }
+          ],
+          "verdict": "SEARCH_FAILED",
+          "search_status": "SEARCH_FAILED",
+          "structured_errors": [
+            {
+              "status": "SEARCH_FAILED",
+              "reason": "External search provider unavailable",
+              "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+            }
+          ],
+          "confidence": 0.0,
+          "reasoning": [
+            "External search failed; no authenticity inference was made."
+          ],
+          "verification_reason": "External search failed; no authenticity inference was made."
+        }
+      ],
+      "verified_count": 0,
+      "debunked_count": 0,
+      "unverified_count": 1,
+      "sources_used": [],
+      "source_results": [],
+      "search_status": "SEARCH_FAILED",
+      "external_searches_performed": 3,
+      "reasoning": [
+        "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+        "SEARCH_FAILED: 'ঢাকার দুই সিটিতে ত্রিমুখী লড়াই...'"
+      ],
+      "flags": [
+        "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+        "SEARCH_FAILED: 'ঢাকার দুই সিটিতে ত্রিমুখী লড়াই...'"
+      ],
+      "cheapfake_analysis": {
+        "cheapfake_phrases_found": [],
+        "extraordinary_claim_detected": false,
+        "old_dates_in_text": [],
+        "stale_media_language_found": [],
+        "caption_lacks_context": false,
+        "ocr_transcript_mismatches": [],
+        "flags": []
+      },
+      "visual_similarity": {
+        "checked": false,
+        "verdict": "NOT_CHECKED",
+        "flags": [
+          "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight."
+        ],
+        "module_status": "NOT_CHECKED",
+        "reason": "NO_REFERENCE_DATABASE"
+      },
+      "publisher": {
+        "detected": false,
+        "name": null,
+        "domain": null,
+        "confidence": "NONE",
+        "method": "NO_RELIABLE_PUBLISHER_CLUE",
+        "evidence": [],
+        "note": "No exact configured publisher branding token was recovered from OCR."
+      },
+      "source_matches": [],
+      "image_matches": [],
+      "ocr_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+      "transcript": "",
+      "language_detected": "bn+en",
+      "ocr": {
+        "status": "complete",
+        "language": "ben+eng",
+        "selected_language": "ben+eng",
+        "available_languages": [
+          "ben",
+          "eng",
+          "osd"
+        ],
+        "missing_languages": [],
+        "attempts": [
+          {
+            "name": "orientation_corrected",
+            "pass": "orientation_corrected",
+            "characters": 0,
+            "quality_score": 0.0,
+            "language": "ben+eng",
+            "accepted": false,
+            "raw_text": ""
+          },
+          {
+            "name": "upscaled_sparse",
+            "pass": "upscaled_sparse",
+            "characters": 168,
+            "quality_score": 60.4,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "MN.\n\n|\n\ntLe\n\nE\n\nM4\n\nশশা]\n\nবাউল\n\n% DHAKA ¥\n\n¥ con’\n\n2h\n\n\"\n\nBag\n\n২\n\n\\\n\n~\n\nry\n\n=\n\nঠা\n\n৫১,\n\nof\n\n৬\n\n/\n\n|\n\n~~\n\n৭\n\nরর.\n\n»\n\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\n\nদেখার অপেক্ষায় রাজ"
+          },
+          {
+            "name": "document_grayscale",
+            "pass": "document_grayscale",
+            "characters": 0,
+            "quality_score": 0.0,
+            "language": "ben+eng",
+            "accepted": false,
+            "raw_text": ""
+          },
+          {
+            "name": "document_threshold",
+            "pass": "document_threshold",
+            "characters": 386,
+            "quality_score": 67.4,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\nতু\nএ ~\n১) SS N: RA fi"
+          },
+          {
+            "name": "text_region_1",
+            "pass": "text_region_1",
+            "characters": 59,
+            "quality_score": 51.2,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজধানীবাসী"
+          }
+        ],
+        "passes": [
+          {
+            "name": "orientation_corrected",
+            "pass": "orientation_corrected",
+            "characters": 0,
+            "quality_score": 0.0,
+            "language": "ben+eng",
+            "accepted": false,
+            "raw_text": ""
+          },
+          {
+            "name": "upscaled_sparse",
+            "pass": "upscaled_sparse",
+            "characters": 168,
+            "quality_score": 60.4,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "MN.\n\n|\n\ntLe\n\nE\n\nM4\n\nশশা]\n\nবাউল\n\n% DHAKA ¥\n\n¥ con’\n\n2h\n\n\"\n\nBag\n\n২\n\n\\\n\n~\n\nry\n\n=\n\nঠা\n\n৫১,\n\nof\n\n৬\n\n/\n\n|\n\n~~\n\n৭\n\nরর.\n\n»\n\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\n\nদেখার অপেক্ষায় রাজ"
+          },
+          {
+            "name": "document_grayscale",
+            "pass": "document_grayscale",
+            "characters": 0,
+            "quality_score": 0.0,
+            "language": "ben+eng",
+            "accepted": false,
+            "raw_text": ""
+          },
+          {
+            "name": "document_threshold",
+            "pass": "document_threshold",
+            "characters": 386,
+            "quality_score": 67.4,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\nতু\nএ ~\n১) SS N: RA fi"
+          },
+          {
+            "name": "text_region_1",
+            "pass": "text_region_1",
+            "characters": 59,
+            "quality_score": 51.2,
+            "language": "ben+eng",
+            "accepted": true,
+            "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজধানীবাসী"
+          }
+        ],
+        "quality_score": 66.1,
+        "coverage": {
+          "bangla_coverage": 36.9,
+          "english_coverage": 43.1
+        },
+        "text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+        "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+        "normalized_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল\n5 ne \\ ae een\n7 & | uo ১ | ay :. : It\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+        "reconstructed_headline": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজ দেখার অপেক্ষায় রাজধানীবাসী",
+        "headline_reconstruction": {
+          "text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজ দেখার অপেক্ষায় রাজধানীবাসী",
+          "status": "COMPLETE",
+          "source_lines": [
+            "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "দেখার অপেক্ষায় রাজ",
+            "দেখার অপেক্ষায় রাজধানীবাসী"
+          ],
+          "reasons": [],
+          "entities": {
+            "events": [
+              "লড়াই"
+            ],
+            "locations": [
+              "ঢাকা"
+            ],
+            "dates": [],
+            "persons": [],
+            "organizations": [],
+            "numbers": [],
+            "time_references": [],
+            "religious_references": []
+          },
+          "language": "bn",
+          "date_text": null
+        },
+        "reconstructed_claims": [
+          {
+            "text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "source_lines": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+            ],
+            "reconstruction_status": "NOT_RECONSTRUCTED",
+            "entities": {
+              "events": [
+                "লড়াই"
+              ],
+              "locations": [
+                "ঢাকা"
+              ],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [],
+              "time_references": [],
+              "religious_references": []
+            }
+          }
+        ],
+        "normalization": {
+          "text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল\n5 ne \\ ae een\n7 & | uo ১ | ay :. : It\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "kept_lines": [
+            {
+              "line_index": 0,
+              "raw_text": "পন ; হাসিন",
+              "normalized_text": "পন ; হাসিন",
+              "quality_score": 41.8
+            },
+            {
+              "line_index": 1,
+              "raw_text": "©) eae Ni -. a",
+              "normalized_text": "©) eae Ni -. a",
+              "quality_score": 47.0
+            },
+            {
+              "line_index": 2,
+              "raw_text": "~ SUG [ie ¢ ইসি ৬৮] টি",
+              "normalized_text": "~ SUG [ie ¢ ইসি ৬৮] টি",
+              "quality_score": 47.3
+            },
+            {
+              "line_index": 3,
+              "raw_text": "্ © 627, রী 4 Pes age, ক, 12 1",
+              "normalized_text": "্ © 627, রী 4 Pes age, ক, 12 1",
+              "quality_score": 47.1
+            },
+            {
+              "line_index": 4,
+              "raw_text": "টি mS < for} a সহ তা \\ %, DHAKA eH i",
+              "normalized_text": "টি mS < for} a সহ তা \\ %, DHAKA eH i",
+              "quality_score": 53.5
+            },
+            {
+              "line_index": 5,
+              "raw_text": "eo ২ PTD gt ta, = C ১ ২5",
+              "normalized_text": "eo ২ PTD gt ta, = C ১ ২5",
+              "quality_score": 55.2
+            },
+            {
+              "line_index": 6,
+              "raw_text": "সার, ০:৮১1% wet. | A টিটি হর",
+              "normalized_text": "সার, ০:৮১1% wet. | A টিটি হর",
+              "quality_score": 48.0
+            },
+            {
+              "line_index": 7,
+              "raw_text": "৯২২ 1 DEO oo EERE’ 741 Mag Woe",
+              "normalized_text": "৯২২ 1 DEO oo EERE’ 741 Mag Woe",
+              "quality_score": 64.5
+            },
+            {
+              "line_index": 8,
+              "raw_text": "1 foie লট রি NY 2 gees",
+              "normalized_text": "1 foie লট রি NY 2 gees",
+              "quality_score": 59.6
+            },
+            {
+              "line_index": 9,
+              "raw_text": "LN Ges) (a ed Zs Th ws (em 4 ic 5 নিট",
+              "normalized_text": "LN Ges) (a ed Zs Th ws (em 4 ic 5 নিট",
+              "quality_score": 61.2
+            },
+            {
+              "line_index": 10,
+              "raw_text": "৯ ্ Lapel on . ‘ 3 ae ine Beige AOS",
+              "normalized_text": "৯ ্ Lapel on . ‘ 3 ae ine Beige AOS",
+              "quality_score": 59.2
+            },
+            {
+              "line_index": 11,
+              "raw_text": "vant arn a oa / উর বল |",
+              "normalized_text": "vant arn a oa / উর বল",
+              "quality_score": 64.0
+            },
+            {
+              "line_index": 12,
+              "raw_text": "5 ne \\ ae een |",
+              "normalized_text": "5 ne \\ ae een",
+              "quality_score": 55.7
+            },
+            {
+              "line_index": 13,
+              "raw_text": "7 & | uo ১ | ay :. : It ,",
+              "normalized_text": "7 & | uo ১ | ay :. : It",
+              "quality_score": 43.8
+            },
+            {
+              "line_index": 14,
+              "raw_text": "১) SS N: RA fi",
+              "normalized_text": "১) SS N: RA fi",
+              "quality_score": 53.7
+            },
+            {
+              "line_index": 15,
+              "raw_text": "MN.",
+              "normalized_text": "MN.",
+              "quality_score": 48.7
+            },
+            {
+              "line_index": 16,
+              "raw_text": "tLe",
+              "normalized_text": "tLe",
+              "quality_score": 57.0
+            },
+            {
+              "line_index": 17,
+              "raw_text": "M4",
+              "normalized_text": "M4",
+              "quality_score": 56.4
+            },
+            {
+              "line_index": 18,
+              "raw_text": "শশা]",
+              "normalized_text": "শশা]",
+              "quality_score": 30.7
+            },
+            {
+              "line_index": 19,
+              "raw_text": "বাউল",
+              "normalized_text": "বাউল",
+              "quality_score": 44.0
+            },
+            {
+              "line_index": 20,
+              "raw_text": "% DHAKA ¥",
+              "normalized_text": "% DHAKA ¥",
+              "quality_score": 46.9
+            },
+            {
+              "line_index": 21,
+              "raw_text": "¥ con’",
+              "normalized_text": "¥ con’",
+              "quality_score": 36.2
+            },
+            {
+              "line_index": 22,
+              "raw_text": "2h",
+              "normalized_text": "2h",
+              "quality_score": 56.4
+            },
+            {
+              "line_index": 23,
+              "raw_text": "Bag",
+              "normalized_text": "Bag",
+              "quality_score": 57.0
+            },
+            {
+              "line_index": 24,
+              "raw_text": "ry",
+              "normalized_text": "ry",
+              "quality_score": 56.7
+            },
+            {
+              "line_index": 25,
+              "raw_text": "৫১,",
+              "normalized_text": "৫১",
+              "quality_score": 56.0
+            },
+            {
+              "line_index": 26,
+              "raw_text": "of",
+              "normalized_text": "of",
+              "quality_score": 56.7
+            },
+            {
+              "line_index": 27,
+              "raw_text": "রর.",
+              "normalized_text": "রর.",
+              "quality_score": 48.7
+            },
+            {
+              "line_index": 28,
+              "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "normalized_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "quality_score": 46.1
+            },
+            {
+              "line_index": 29,
+              "raw_text": "দেখার অপেক্ষায় রাজ",
+              "normalized_text": "দেখার অপেক্ষায় রাজ",
+              "quality_score": 46.1
+            },
+            {
+              "line_index": 30,
+              "raw_text": "দেখার অপেক্ষায় রাজধানীবাসী",
+              "normalized_text": "দেখার অপেক্ষায় রাজধানীবাসী",
+              "quality_score": 46.0
+            }
+          ],
+          "rejected_lines": []
+        },
+        "claim_extraction_reliable": true,
+        "text_presence": "CONFIRMED",
+        "claim_extraction_reason": null
+      },
+      "routing_reason": "FORENSICS_REQUIRES_CROSSREF: UNCERTAIN (49.0%)",
+      "modules": {
+        "ocr": "complete",
+        "transcription": "not_applicable",
+        "claim_extraction": "ok",
+        "external_verification": "SEARCH_FAILED",
+        "cheapfake_analysis": "ok",
+        "visual_similarity": "NOT_CHECKED"
+      },
+      "analysis_summary": {
+        "claims_found": 1,
+        "ocr_claim_candidates_before_filtering": 11,
+        "reliable_claims_after_filtering": 1,
+        "claims_filtered_as_noise_or_duplicates": 10,
+        "fact_checkable_claims_checked": 1,
+        "external_searches_performed": 3,
+        "primary_claim_found": false,
+        "external_evidence_found": false,
+        "search_status": "SEARCH_FAILED",
+        "cheapfake_flags_found": 0,
+        "visual_similarity_verdict": "NOT_CHECKED"
+      },
+      "ready_for_next_agent": true,
+      "processed_at": "2026-11-28T17:20:14.526815+00:00"
+    }
+  },
+  "timing_ms": {
+    "ingestor": 1439.67,
+    "provenance": 385.26,
+    "forensics": 3142.8,
+    "cross_reference": 13190.02,
+    "total": 18163.14
+  },
+  "final_decision": {
+    "category": "Needs Review",
+    "confidence": "Low",
+    "likelihood": {
+      "authentic": 50,
+      "manipulated": 27,
+      "misleading_context": 23
+    },
+    "display": {
+      "label": "Needs Review",
+      "color": "yellow"
+    },
+    "decision_reasons": [
+      "Available evidence does not establish media authenticity or strong manipulation; unknown remains neutral."
+    ],
+    "reasons": [
+      "Available evidence does not establish media authenticity or strong manipulation; unknown remains neutral."
+    ],
+    "supporting_evidence": [],
+    "negative_evidence": [
+      "Forensic negative finding: No significant compression-history anomalies detected",
+      "Forensic negative finding: No frequency-domain anomaly was detected by the completed checks"
+    ],
+    "warnings": [
+      "No C2PA provenance metadata was found; absence is neutral.",
+      "Context remains unresolved; missing claims or search results establish neither truth nor falsity.",
+      "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried.",
+      "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+      "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+      "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+      "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions.",
+      "Forensics module face_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module ai_heuristics: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Forensics module hand_artifacts: NOT_APPLICABLE; no evidence inferred from unavailability.",
+      "Claim verification: SEARCH_FAILED; no authenticity inference was made.",
+      "Cross-reference module ocr: complete; missing coverage remains neutral.",
+      "Cross-reference module transcription: not_applicable; missing coverage remains neutral.",
+      "Cross-reference module external_verification: SEARCH_FAILED; missing coverage remains neutral.",
+      "Cross-reference module visual_similarity: NOT_CHECKED; missing coverage remains neutral.",
+      "Likelihood values are an evidence distribution, not calibrated probabilities."
+    ],
+    "media_authenticity_assessment": {
+      "status": "INCONCLUSIVE",
+      "confidence": "Low",
+      "reason": "No decisive provenance or forensic evidence establishes media authenticity."
+    },
+    "claim_context_assessment": {
+      "status": "INSUFFICIENT_EVIDENCE",
+      "confidence": "Low",
+      "reason": "No claim was verified or contradicted with sufficient trusted evidence."
+    },
+    "agent_summary": {
+      "ingestor": {
+        "available": true,
+        "status": "success",
+        "media_type": "image",
+        "input_type": "local_file",
+        "image_info": {
+          "detected_format": "JPEG",
+          "width": 1080,
+          "height": 1080,
+          "frame_count": 1
+        },
+        "file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "source_file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "normalized_file_hash": "5221ae86989d2b0ee17fbeaab71174d0a57211cb20b1ff117daeaafed08e936d",
+        "normalized_file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+        "ready_for_next_agent": true
+      },
+      "provenance": {
+        "available": true,
+        "status": "success",
+        "c2pa": {
+          "c2pa_present": false,
+          "c2pa_valid": false,
+          "c2pa_status": "NO_C2PA",
+          "presence_status": "MISSING",
+          "verification_status": "NOT_CHECKED",
+          "c2pa_issuer": null,
+          "c2pa_timestamp": null,
+          "c2pa_claims": [],
+          "sdk_validation_state": null,
+          "signature_valid": false,
+          "asset_binding_valid": false,
+          "credential_trusted": false,
+          "applicable_verification": false,
+          "validation_failures": [],
+          "execution_state": "DID_NOT_RUN",
+          "trust_status": "NOT_CHECKED",
+          "generative_ai_declared": false,
+          "generative_ai_assertions": [],
+          "note": "No C2PA manifest found. This is a weak/neutral provenance signal, not evidence that the image is manipulated."
+        },
+        "integrity_check": {
+          "recomputed_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+          "ingestor_reported_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+          "hash_mismatch": false
+        },
+        "metadata_summary": {
+          "media_type": "image",
+          "software_or_encoder": null,
+          "camera_make": null,
+          "camera_model": null,
+          "dimensions": {
+            "width": 1080,
+            "height": 1080
+          },
+          "source_format": "JPEG",
+          "extraction_method": "exif/exifread",
+          "total_flags_raised": 2
+        },
+        "provenance_confidence": "LOW"
+      },
+      "forensics": {
+        "available": true,
+        "status": "success",
+        "media_authenticity": "UNCERTAIN",
+        "confidence": 49,
+        "evidence_strength": "NONE",
+        "forensics_score": 85,
+        "evidence": [
+          "No significant compression-history anomalies detected",
+          "No frequency-domain anomaly was detected by the completed checks"
+        ],
+        "all_flags": []
+      },
+      "cross_reference": {
+        "available": true,
+        "status": "completed",
+        "crossref_score": 50,
+        "crossref_note": "CROSSREF_NEUTRAL",
+        "claims_checked": 1,
+        "verified_count": 0,
+        "debunked_count": 0,
+        "modules": {
+          "ocr": "complete",
+          "transcription": "not_applicable",
+          "claim_extraction": "ok",
+          "external_verification": "SEARCH_FAILED",
+          "cheapfake_analysis": "ok",
+          "visual_similarity": "NOT_CHECKED"
+        },
+        "visual_similarity": {
+          "checked": false,
+          "verdict": "NOT_CHECKED",
+          "flags": [
+            "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight."
+          ],
+          "module_status": "NOT_CHECKED",
+          "reason": "NO_REFERENCE_DATABASE"
+        },
+        "ocr": {
+          "status": "complete",
+          "language": "ben+eng",
+          "selected_language": "ben+eng",
+          "available_languages": [
+            "ben",
+            "eng",
+            "osd"
+          ],
+          "missing_languages": [],
+          "attempts": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 168,
+              "quality_score": 60.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "MN.\n\n|\n\ntLe\n\nE\n\nM4\n\nশশা]\n\nবাউল\n\n% DHAKA ¥\n\n¥ con’\n\n2h\n\n\"\n\nBag\n\n২\n\n\\\n\n~\n\nry\n\n=\n\nঠা\n\n৫১,\n\nof\n\n৬\n\n/\n\n|\n\n~~\n\n৭\n\nরর.\n\n»\n\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\n\nদেখার অপেক্ষায় রাজ"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 386,
+              "quality_score": 67.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\nতু\nএ ~\n১) SS N: RA fi"
+            },
+            {
+              "name": "text_region_1",
+              "pass": "text_region_1",
+              "characters": 59,
+              "quality_score": 51.2,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজধানীবাসী"
+            }
+          ],
+          "passes": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 168,
+              "quality_score": 60.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "MN.\n\n|\n\ntLe\n\nE\n\nM4\n\nশশা]\n\nবাউল\n\n% DHAKA ¥\n\n¥ con’\n\n2h\n\n\"\n\nBag\n\n২\n\n\\\n\n~\n\nry\n\n=\n\nঠা\n\n৫১,\n\nof\n\n৬\n\n/\n\n|\n\n~~\n\n৭\n\nরর.\n\n»\n\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\n\nদেখার অপেক্ষায় রাজ"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 386,
+              "quality_score": 67.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\nতু\nএ ~\n১) SS N: RA fi"
+            },
+            {
+              "name": "text_region_1",
+              "pass": "text_region_1",
+              "characters": 59,
+              "quality_score": 51.2,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজধানীবাসী"
+            }
+          ],
+          "quality_score": 66.1,
+          "coverage": {
+            "bangla_coverage": 36.9,
+            "english_coverage": 43.1
+          },
+          "text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "normalized_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল\n5 ne \\ ae een\n7 & | uo ১ | ay :. : It\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "reconstructed_headline": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজ দেখার অপেক্ষায় রাজধানীবাসী",
+          "headline_reconstruction": {
+            "text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজ দেখার অপেক্ষায় রাজধানীবাসী",
+            "status": "COMPLETE",
+            "source_lines": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "দেখার অপেক্ষায় রাজ",
+              "দেখার অপেক্ষায় রাজধানীবাসী"
+            ],
+            "reasons": [],
+            "entities": {
+              "events": [
+                "লড়াই"
+              ],
+              "locations": [
+                "ঢাকা"
+              ],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [],
+              "time_references": [],
+              "religious_references": []
+            },
+            "language": "bn",
+            "date_text": null
+          },
+          "reconstructed_claims": [
+            {
+              "text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "source_lines": [
+                "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+              ],
+              "reconstruction_status": "NOT_RECONSTRUCTED",
+              "entities": {
+                "events": [
+                  "লড়াই"
+                ],
+                "locations": [
+                  "ঢাকা"
+                ],
+                "dates": [],
+                "persons": [],
+                "organizations": [],
+                "numbers": [],
+                "time_references": [],
+                "religious_references": []
+              }
+            }
+          ],
+          "normalization": {
+            "text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল\n5 ne \\ ae een\n7 & | uo ১ | ay :. : It\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+            "kept_lines": [
+              {
+                "line_index": 0,
+                "raw_text": "পন ; হাসিন",
+                "normalized_text": "পন ; হাসিন",
+                "quality_score": 41.8
+              },
+              {
+                "line_index": 1,
+                "raw_text": "©) eae Ni -. a",
+                "normalized_text": "©) eae Ni -. a",
+                "quality_score": 47.0
+              },
+              {
+                "line_index": 2,
+                "raw_text": "~ SUG [ie ¢ ইসি ৬৮] টি",
+                "normalized_text": "~ SUG [ie ¢ ইসি ৬৮] টি",
+                "quality_score": 47.3
+              },
+              {
+                "line_index": 3,
+                "raw_text": "্ © 627, রী 4 Pes age, ক, 12 1",
+                "normalized_text": "্ © 627, রী 4 Pes age, ক, 12 1",
+                "quality_score": 47.1
+              },
+              {
+                "line_index": 4,
+                "raw_text": "টি mS < for} a সহ তা \\ %, DHAKA eH i",
+                "normalized_text": "টি mS < for} a সহ তা \\ %, DHAKA eH i",
+                "quality_score": 53.5
+              },
+              {
+                "line_index": 5,
+                "raw_text": "eo ২ PTD gt ta, = C ১ ২5",
+                "normalized_text": "eo ২ PTD gt ta, = C ১ ২5",
+                "quality_score": 55.2
+              },
+              {
+                "line_index": 6,
+                "raw_text": "সার, ০:৮১1% wet. | A টিটি হর",
+                "normalized_text": "সার, ০:৮১1% wet. | A টিটি হর",
+                "quality_score": 48.0
+              },
+              {
+                "line_index": 7,
+                "raw_text": "৯২২ 1 DEO oo EERE’ 741 Mag Woe",
+                "normalized_text": "৯২২ 1 DEO oo EERE’ 741 Mag Woe",
+                "quality_score": 64.5
+              },
+              {
+                "line_index": 8,
+                "raw_text": "1 foie লট রি NY 2 gees",
+                "normalized_text": "1 foie লট রি NY 2 gees",
+                "quality_score": 59.6
+              },
+              {
+                "line_index": 9,
+                "raw_text": "LN Ges) (a ed Zs Th ws (em 4 ic 5 নিট",
+                "normalized_text": "LN Ges) (a ed Zs Th ws (em 4 ic 5 নিট",
+                "quality_score": 61.2
+              },
+              {
+                "line_index": 10,
+                "raw_text": "৯ ্ Lapel on . ‘ 3 ae ine Beige AOS",
+                "normalized_text": "৯ ্ Lapel on . ‘ 3 ae ine Beige AOS",
+                "quality_score": 59.2
+              },
+              {
+                "line_index": 11,
+                "raw_text": "vant arn a oa / উর বল |",
+                "normalized_text": "vant arn a oa / উর বল",
+                "quality_score": 64.0
+              },
+              {
+                "line_index": 12,
+                "raw_text": "5 ne \\ ae een |",
+                "normalized_text": "5 ne \\ ae een",
+                "quality_score": 55.7
+              },
+              {
+                "line_index": 13,
+                "raw_text": "7 & | uo ১ | ay :. : It ,",
+                "normalized_text": "7 & | uo ১ | ay :. : It",
+                "quality_score": 43.8
+              },
+              {
+                "line_index": 14,
+                "raw_text": "১) SS N: RA fi",
+                "normalized_text": "১) SS N: RA fi",
+                "quality_score": 53.7
+              },
+              {
+                "line_index": 15,
+                "raw_text": "MN.",
+                "normalized_text": "MN.",
+                "quality_score": 48.7
+              },
+              {
+                "line_index": 16,
+                "raw_text": "tLe",
+                "normalized_text": "tLe",
+                "quality_score": 57.0
+              },
+              {
+                "line_index": 17,
+                "raw_text": "M4",
+                "normalized_text": "M4",
+                "quality_score": 56.4
+              },
+              {
+                "line_index": 18,
+                "raw_text": "শশা]",
+                "normalized_text": "শশা]",
+                "quality_score": 30.7
+              },
+              {
+                "line_index": 19,
+                "raw_text": "বাউল",
+                "normalized_text": "বাউল",
+                "quality_score": 44.0
+              },
+              {
+                "line_index": 20,
+                "raw_text": "% DHAKA ¥",
+                "normalized_text": "% DHAKA ¥",
+                "quality_score": 46.9
+              },
+              {
+                "line_index": 21,
+                "raw_text": "¥ con’",
+                "normalized_text": "¥ con’",
+                "quality_score": 36.2
+              },
+              {
+                "line_index": 22,
+                "raw_text": "2h",
+                "normalized_text": "2h",
+                "quality_score": 56.4
+              },
+              {
+                "line_index": 23,
+                "raw_text": "Bag",
+                "normalized_text": "Bag",
+                "quality_score": 57.0
+              },
+              {
+                "line_index": 24,
+                "raw_text": "ry",
+                "normalized_text": "ry",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 25,
+                "raw_text": "৫১,",
+                "normalized_text": "৫১",
+                "quality_score": 56.0
+              },
+              {
+                "line_index": 26,
+                "raw_text": "of",
+                "normalized_text": "of",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 27,
+                "raw_text": "রর.",
+                "normalized_text": "রর.",
+                "quality_score": 48.7
+              },
+              {
+                "line_index": 28,
+                "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+                "normalized_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+                "quality_score": 46.1
+              },
+              {
+                "line_index": 29,
+                "raw_text": "দেখার অপেক্ষায় রাজ",
+                "normalized_text": "দেখার অপেক্ষায় রাজ",
+                "quality_score": 46.1
+              },
+              {
+                "line_index": 30,
+                "raw_text": "দেখার অপেক্ষায় রাজধানীবাসী",
+                "normalized_text": "দেখার অপেক্ষায় রাজধানীবাসী",
+                "quality_score": 46.0
+              }
+            ],
+            "rejected_lines": []
+          },
+          "claim_extraction_reliable": true,
+          "text_presence": "CONFIRMED",
+          "claim_extraction_reason": null
+        },
+        "claim_results": [
+          {
+            "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "language": "bn",
+            "ocr_confidence": 0.66,
+            "original_ocr_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "source_lines": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+            ],
+            "reconstruction_status": "NOT_RECONSTRUCTED",
+            "claim_type": "FACTUAL_CLAIM",
+            "is_fact_checkable": true,
+            "is_primary_claim": false,
+            "categories": [],
+            "matched_entities": {
+              "events": [
+                "লড়াই"
+              ],
+              "locations": [
+                "ঢাকা"
+              ],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [],
+              "time_references": [],
+              "religious_references": []
+            },
+            "evidence_sources": [],
+            "evidence_comparisons": [],
+            "search_queries": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "লড়াই ঢাকা"
+            ],
+            "search_trace": [
+              {
+                "query": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+                "status": "SEARCH_FAILED",
+                "requests_made": 2,
+                "results": [],
+                "error": null
+              },
+              {
+                "query": "লড়াই ঢাকা",
+                "status": "SEARCH_FAILED",
+                "requests_made": 0,
+                "results": [],
+                "error": null
+              }
+            ],
+            "verdict": "SEARCH_FAILED",
+            "search_status": "SEARCH_FAILED",
+            "structured_errors": [
+              {
+                "status": "SEARCH_FAILED",
+                "reason": "External search provider unavailable",
+                "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+              }
+            ],
+            "confidence": 0.0,
+            "reasoning": [
+              "External search failed; no authenticity inference was made."
+            ],
+            "verification_reason": "External search failed; no authenticity inference was made."
+          }
+        ],
+        "sources_used": []
+      }
+    },
+    "agent_outputs": {
+      "ingestor": {
+        "status": "success",
+        "processed_at": "2026-11-28T23:19:57.806067",
+        "input_type": "local_file",
+        "media_type": "image",
+        "canonical_format": "png",
+        "file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "normalized_file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+        "source_file_path": "E:\\Final project\\true-lens-final-image\\chek.jpeg",
+        "downloaded_file_path": "E:\\Final project\\true-lens-final-image\\chek.jpeg",
+        "source_file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "normalized_file_hash": "5221ae86989d2b0ee17fbeaab71174d0a57211cb20b1ff117daeaafed08e936d",
+        "image_info": {
+          "detected_format": "JPEG",
+          "width": 1080,
+          "height": 1080,
+          "frame_count": 1
+        },
+        "ready_for_next_agent": true
+      },
+      "provenance": {
+        "status": "success",
+        "processed_at": "2026-11-28T23:19:58.193569",
+        "agent": "provenance",
+        "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+        "source_file_path": "E:\\Final project\\true-lens-final-image\\chek.jpeg",
+        "media_type": "image",
+        "file_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "metadata": {
+          "raw": {
+            "_source_format": "JPEG",
+            "_dimensions": {
+              "width": 1080,
+              "height": 1080
+            },
+            "_xmp_detected": false,
+            "_iptc_detected": false
+          },
+          "flags": [
+            "NO_EXIF: Image has no EXIF data at all",
+            "NO_THUMBNAIL: No embedded EXIF thumbnail found"
+          ],
+          "exif_status": "MISSING",
+          "xmp_status": "MISSING",
+          "iptc_status": "MISSING",
+          "thumbnail_status": "MISSING"
+        },
+        "c2pa": {
+          "c2pa_present": false,
+          "c2pa_valid": false,
+          "c2pa_status": "NO_C2PA",
+          "presence_status": "MISSING",
+          "verification_status": "NOT_CHECKED",
+          "c2pa_issuer": null,
+          "c2pa_timestamp": null,
+          "c2pa_claims": [],
+          "sdk_validation_state": null,
+          "signature_valid": false,
+          "asset_binding_valid": false,
+          "credential_trusted": false,
+          "applicable_verification": false,
+          "validation_failures": [],
+          "execution_state": "DID_NOT_RUN",
+          "trust_status": "NOT_CHECKED",
+          "generative_ai_declared": false,
+          "generative_ai_assertions": [],
+          "note": "No C2PA manifest found. This is a weak/neutral provenance signal, not evidence that the image is manipulated."
+        },
+        "hash_lookup": {
+          "hash_match": false,
+          "verdict": "NOT_CHECKED",
+          "source": null,
+          "detail": "External hash database lookup is not implemented in this build",
+          "source_layer": "external"
+        },
+        "provenance_score": 50,
+        "provenance_confidence": "LOW",
+        "provenance_reasoning": [
+          "NO_C2PA:No C2PA Content Credentials were found.This is only a weak negative signal because most online videoscurrently do not contain C2PA manifests.",
+          "HASH_UNKNOWN: No prior record in internal database (external lookup not implemented)",
+          "HASH_INTEGRITY_OK: Recomputed hash matches Ingestor Agent's reported hash",
+          "METADATA_FLAG [LOW_CONFIDENCE]: NO_EXIF: Image has no EXIF data at all",
+          "METADATA_FLAG [LOW_CONFIDENCE]: NO_THUMBNAIL: No embedded EXIF thumbnail found"
+        ],
+        "chain_of_custody_established": false,
+        "metadata_summary": {
+          "media_type": "image",
+          "software_or_encoder": null,
+          "camera_make": null,
+          "camera_model": null,
+          "dimensions": {
+            "width": 1080,
+            "height": 1080
+          },
+          "source_format": "JPEG",
+          "extraction_method": "exif/exifread",
+          "total_flags_raised": 2
+        },
+        "confidence_breakdown": {
+          "HIGH_CONFIDENCE": [],
+          "MEDIUM_CONFIDENCE": [],
+          "LOW_CONFIDENCE": [
+            "NO_EXIF: Image has no EXIF data at all",
+            "NO_THUMBNAIL: No embedded EXIF thumbnail found"
+          ]
+        },
+        "integrity_check": {
+          "recomputed_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+          "ingestor_reported_hash": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+          "hash_mismatch": false
+        },
+        "hash_recomputed": "590e1c060284ca933c0b4299dc5e41fbfcc45d1a969d2ee0704296b74d7705ff",
+        "hash_matches_ingestor": true,
+        "analysis_notes": [
+          "External hash database lookup is a placeholder in this build — only the internal demo lookup table was actually queried."
+        ],
+        "ready_for_next_agent": true
+      },
+      "forensics": {
+        "status": "success",
+        "processed_at": "2026-11-28T23:20:01.336501",
+        "agent": "forensics",
+        "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+        "media_type": "image",
+        "media_authenticity": "UNCERTAIN",
+        "confidence": 49,
+        "evidence_strength": "NONE",
+        "forensics_score": 85,
+        "evidence": [
+          "No significant compression-history anomalies detected",
+          "No frequency-domain anomaly was detected by the completed checks"
+        ],
+        "recommended_next_step": "SEND_TO_CROSS_REFERENCE",
+        "explainability": [
+          {
+            "feature_checked": "Error Level Analysis (compression consistency)",
+            "result": "No significant compression-history anomalies detected",
+            "confidence": 65,
+            "contribution_to_score": 0,
+            "execution_state": "RAN_AND_FOUND_NOTHING"
+          },
+          {
+            "feature_checked": "Noise & frequency-domain analysis",
+            "result": "No frequency-domain anomaly was detected by the completed checks",
+            "confidence": 55,
+            "contribution_to_score": 0,
+            "execution_state": "RAN_AND_FOUND_NOTHING"
+          },
+          {
+            "feature_checked": "Face artifact / deepfake detector",
+            "result": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          },
+          {
+            "feature_checked": "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting)",
+            "result": "ai_heuristics not_applicable",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          },
+          {
+            "feature_checked": "Hand/finger artifact heuristic",
+            "result": "hand_artifacts not_applicable",
+            "confidence": 0,
+            "contribution_to_score": 0,
+            "execution_state": "DID_NOT_RUN"
+          }
+        ],
+        "analysis_limitations": [
+          "Face artifact / deepfake detector: NOT_APPLICABLE — DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE; no clean evidence was inferred.",
+          "AI-generation heuristics (symmetry, eyes, ears, edges, texture, lighting): NOT_APPLICABLE — ai_heuristics not_applicable; no clean evidence was inferred.",
+          "Hand/finger artifact heuristic: NOT_APPLICABLE — hand_artifacts not_applicable; no clean evidence was inferred.",
+          "This agent uses heuristic and signal-based forensic techniques (compression analysis, pixel statistics, YuNet DNN + Haar-cascade face detection, classical CV symmetry/texture/lighting checks, spectral audio features) rather than trained deep-learning manipulation classifiers. Results should be treated as screening-level evidence, combined with cross-referencing, and not relied upon in isolation for high-stakes decisions."
+        ],
+        "score_reasoning": [
+          "AUTHENTICITY_DOWNGRADE: Heuristic checks alone cannot establish image authenticity; no verified positive provenance was available.",
+          "CORROBORATION_DOWNGRADE: forensics_score=85 was in the AUTHENTIC band, but 0 independent evidence dimension(s) showed real findings together (), so the verdict was downgraded to UNCERTAIN rather than reported as AUTHENTIC."
+        ],
+        "raw_findings": {
+          "ela": {
+            "ela_max": 250,
+            "ela_mean": 9.104,
+            "suspicious_region_percent": 2.41,
+            "flags": [],
+            "module_status": "ok",
+            "clean_evidence_text": "No significant compression-history anomalies detected",
+            "clean_evidence_confidence": 65,
+            "ela_module_applicable": true,
+            "source_format": "JPEG"
+          },
+          "content_classification": {
+            "content_type": "DOCUMENT_OR_LAYOUT",
+            "asset_type": "COMPOSITE_GRAPHIC",
+            "document_like": true,
+            "text_row_candidates": 156,
+            "rectangular_region_candidates": 11,
+            "threshold_foreground_density": 0.1917,
+            "text_row_coverage": 0.2254,
+            "classification_reasons": [
+              "DENSE_TEXT_ROW_STRUCTURE",
+              "CORROBORATED_LAYOUT_STRUCTURE"
+            ],
+            "module_status": "ok"
+          },
+          "noise_frequency": {
+            "noise_std": 11.733,
+            "noise_mean": 5.203,
+            "fft_freq_ratio": 1.649,
+            "flags": [],
+            "module_status": "ok",
+            "clean_evidence_text": "No frequency-domain anomaly was detected by the completed checks",
+            "clean_evidence_confidence": 55
+          },
+          "face_artifacts": {
+            "faces_found": 0,
+            "face_boxes": [],
+            "flags": [],
+            "module_status": "not_applicable",
+            "clean_evidence_text": "Face-artifact analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+            "clean_evidence_confidence": 0,
+            "skip_reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+          },
+          "ai_heuristics": {
+            "metrics": {},
+            "flags": [],
+            "module_status": "not_applicable",
+            "content_context": {
+              "content_type": "DOCUMENT_OR_LAYOUT",
+              "asset_type": "COMPOSITE_GRAPHIC",
+              "document_like": true,
+              "text_row_candidates": 156,
+              "rectangular_region_candidates": 11,
+              "threshold_foreground_density": 0.1917,
+              "text_row_coverage": 0.2254,
+              "classification_reasons": [
+                "DENSE_TEXT_ROW_STRUCTURE",
+                "CORROBORATED_LAYOUT_STRUCTURE"
+              ],
+              "module_status": "ok"
+            },
+            "not_applicable_checks": [
+              "FACE_AND_SCENE_AI_HEURISTICS: NOT_APPLICABLE to document, screenshot, collage, poster, or multi-panel layout content"
+            ]
+          },
+          "hand_artifacts": {
+            "flags": [],
+            "module_status": "not_applicable",
+            "clean_evidence_text": "Hand analysis is NOT_APPLICABLE to document or multi-panel layout content.",
+            "clean_evidence_confidence": 0
+          }
+        },
+        "module_execution": {
+          "ela": {
+            "status": "ok",
+            "reason": null
+          },
+          "content_classification": {
+            "status": "ok",
+            "reason": null
+          },
+          "noise_frequency": {
+            "status": "ok",
+            "reason": null
+          },
+          "face_artifacts": {
+            "status": "not_applicable",
+            "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+          },
+          "ai_heuristics": {
+            "status": "not_applicable",
+            "reason": null
+          },
+          "hand_artifacts": {
+            "status": "not_applicable",
+            "reason": null
+          }
+        },
+        "modules_not_run": [
+          {
+            "module": "face_artifacts",
+            "status": "not_applicable",
+            "reason": "DOCUMENT_OR_MULTI_PANEL_LAYOUT_WITHOUT_DOMINANT_FACE"
+          },
+          {
+            "module": "ai_heuristics",
+            "status": "not_applicable",
+            "reason": null
+          },
+          {
+            "module": "hand_artifacts",
+            "status": "not_applicable",
+            "reason": null
+          }
+        ],
+        "all_flags": [],
+        "total_flags_found": 0,
+        "ready_for_next_agent": true
+      },
+      "cross_reference": {
+        "status": "completed",
+        "agent": "cross_reference",
+        "file_path": "C:\\Users\\hp\\AppData\\Local\\Temp\\truelens-request-fve6objl\\canonical_image_590e1c060284ca93.png",
+        "media_type": "image",
+        "crossref_score": 50,
+        "crossref_note": "CROSSREF_NEUTRAL",
+        "crossref_score_reasoning": [
+          "CROSSREF_ACTIVE_NEUTRAL: Fact-checkable claims were checked, but checking alone is not supporting evidence — baseline remains neutral (50).",
+          "VISUAL_SIMILARITY_NEUTRAL: Visual similarity was not checked against a populated database; no score impact."
+        ],
+        "claims_checked": 1,
+        "claim_results": [
+          {
+            "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "language": "bn",
+            "ocr_confidence": 0.66,
+            "original_ocr_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+            "source_lines": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+            ],
+            "reconstruction_status": "NOT_RECONSTRUCTED",
+            "claim_type": "FACTUAL_CLAIM",
+            "is_fact_checkable": true,
+            "is_primary_claim": false,
+            "categories": [],
+            "matched_entities": {
+              "events": [
+                "লড়াই"
+              ],
+              "locations": [
+                "ঢাকা"
+              ],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [],
+              "time_references": [],
+              "religious_references": []
+            },
+            "evidence_sources": [],
+            "evidence_comparisons": [],
+            "search_queries": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "লড়াই ঢাকা"
+            ],
+            "search_trace": [
+              {
+                "query": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+                "status": "SEARCH_FAILED",
+                "requests_made": 2,
+                "results": [],
+                "error": null
+              },
+              {
+                "query": "লড়াই ঢাকা",
+                "status": "SEARCH_FAILED",
+                "requests_made": 0,
+                "results": [],
+                "error": null
+              }
+            ],
+            "verdict": "SEARCH_FAILED",
+            "search_status": "SEARCH_FAILED",
+            "structured_errors": [
+              {
+                "status": "SEARCH_FAILED",
+                "reason": "External search provider unavailable",
+                "claim": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+              }
+            ],
+            "confidence": 0.0,
+            "reasoning": [
+              "External search failed; no authenticity inference was made."
+            ],
+            "verification_reason": "External search failed; no authenticity inference was made."
+          }
+        ],
+        "verified_count": 0,
+        "debunked_count": 0,
+        "unverified_count": 1,
+        "sources_used": [],
+        "source_results": [],
+        "search_status": "SEARCH_FAILED",
+        "external_searches_performed": 3,
+        "reasoning": [
+          "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+          "SEARCH_FAILED: 'ঢাকার দুই সিটিতে ত্রিমুখী লড়াই...'"
+        ],
+        "flags": [
+          "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight.",
+          "SEARCH_FAILED: 'ঢাকার দুই সিটিতে ত্রিমুখী লড়াই...'"
+        ],
+        "cheapfake_analysis": {
+          "cheapfake_phrases_found": [],
+          "extraordinary_claim_detected": false,
+          "old_dates_in_text": [],
+          "stale_media_language_found": [],
+          "caption_lacks_context": false,
+          "ocr_transcript_mismatches": [],
+          "flags": []
+        },
+        "visual_similarity": {
+          "checked": false,
+          "verdict": "NOT_CHECKED",
+          "flags": [
+            "VISUAL_SIMILARITY_NO_DATABASE: No known-image database is populated; hashing was skipped and this result has no evidentiary weight."
+          ],
+          "module_status": "NOT_CHECKED",
+          "reason": "NO_REFERENCE_DATABASE"
+        },
+        "publisher": {
+          "detected": false,
+          "name": null,
+          "domain": null,
+          "confidence": "NONE",
+          "method": "NO_RELIABLE_PUBLISHER_CLUE",
+          "evidence": [],
+          "note": "No exact configured publisher branding token was recovered from OCR."
+        },
+        "source_matches": [],
+        "image_matches": [],
+        "ocr_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+        "transcript": "",
+        "language_detected": "bn+en",
+        "ocr": {
+          "status": "complete",
+          "language": "ben+eng",
+          "selected_language": "ben+eng",
+          "available_languages": [
+            "ben",
+            "eng",
+            "osd"
+          ],
+          "missing_languages": [],
+          "attempts": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 168,
+              "quality_score": 60.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "MN.\n\n|\n\ntLe\n\nE\n\nM4\n\nশশা]\n\nবাউল\n\n% DHAKA ¥\n\n¥ con’\n\n2h\n\n\"\n\nBag\n\n২\n\n\\\n\n~\n\nry\n\n=\n\nঠা\n\n৫১,\n\nof\n\n৬\n\n/\n\n|\n\n~~\n\n৭\n\nরর.\n\n»\n\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\n\nদেখার অপেক্ষায় রাজ"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 386,
+              "quality_score": 67.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\nতু\nএ ~\n১) SS N: RA fi"
+            },
+            {
+              "name": "text_region_1",
+              "pass": "text_region_1",
+              "characters": 59,
+              "quality_score": 51.2,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজধানীবাসী"
+            }
+          ],
+          "passes": [
+            {
+              "name": "orientation_corrected",
+              "pass": "orientation_corrected",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "upscaled_sparse",
+              "pass": "upscaled_sparse",
+              "characters": 168,
+              "quality_score": 60.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "MN.\n\n|\n\ntLe\n\nE\n\nM4\n\nশশা]\n\nবাউল\n\n% DHAKA ¥\n\n¥ con’\n\n2h\n\n\"\n\nBag\n\n২\n\n\\\n\n~\n\nry\n\n=\n\nঠা\n\n৫১,\n\nof\n\n৬\n\n/\n\n|\n\n~~\n\n৭\n\nরর.\n\n»\n\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\n\nদেখার অপেক্ষায় রাজ"
+            },
+            {
+              "name": "document_grayscale",
+              "pass": "document_grayscale",
+              "characters": 0,
+              "quality_score": 0.0,
+              "language": "ben+eng",
+              "accepted": false,
+              "raw_text": ""
+            },
+            {
+              "name": "document_threshold",
+              "pass": "document_threshold",
+              "characters": 386,
+              "quality_score": 67.4,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\nতু\nএ ~\n১) SS N: RA fi"
+            },
+            {
+              "name": "text_region_1",
+              "pass": "text_region_1",
+              "characters": 59,
+              "quality_score": 51.2,
+              "language": "ben+eng",
+              "accepted": true,
+              "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজধানীবাসী"
+            }
+          ],
+          "quality_score": 66.1,
+          "coverage": {
+            "bangla_coverage": 36.9,
+            "english_coverage": 43.1
+          },
+          "text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "raw_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল |\n5 ne \\ ae een |\n7 & | uo ১ | ay :. : It ,\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১,\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "normalized_text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল\n5 ne \\ ae een\n7 & | uo ১ | ay :. : It\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+          "reconstructed_headline": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজ দেখার অপেক্ষায় রাজধানীবাসী",
+          "headline_reconstruction": {
+            "text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই দেখার অপেক্ষায় রাজ দেখার অপেক্ষায় রাজধানীবাসী",
+            "status": "COMPLETE",
+            "source_lines": [
+              "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "দেখার অপেক্ষায় রাজ",
+              "দেখার অপেক্ষায় রাজধানীবাসী"
+            ],
+            "reasons": [],
+            "entities": {
+              "events": [
+                "লড়াই"
+              ],
+              "locations": [
+                "ঢাকা"
+              ],
+              "dates": [],
+              "persons": [],
+              "organizations": [],
+              "numbers": [],
+              "time_references": [],
+              "religious_references": []
+            },
+            "language": "bn",
+            "date_text": null
+          },
+          "reconstructed_claims": [
+            {
+              "text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "source_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+              "source_lines": [
+                "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই"
+              ],
+              "reconstruction_status": "NOT_RECONSTRUCTED",
+              "entities": {
+                "events": [
+                  "লড়াই"
+                ],
+                "locations": [
+                  "ঢাকা"
+                ],
+                "dates": [],
+                "persons": [],
+                "organizations": [],
+                "numbers": [],
+                "time_references": [],
+                "religious_references": []
+              }
+            }
+          ],
+          "normalization": {
+            "text": "পন ; হাসিন\n©) eae Ni -. a\n~ SUG [ie ¢ ইসি ৬৮] টি\n্ © 627, রী 4 Pes age, ক, 12 1\nটি mS < for} a সহ তা \\ %, DHAKA eH i\neo ২ PTD gt ta, = C ১ ২5\nসার, ০:৮১1% wet. | A টিটি হর\n৯২২ 1 DEO oo EERE’ 741 Mag Woe\n1 foie লট রি NY 2 gees\nLN Ges) (a ed Zs Th ws (em 4 ic 5 নিট\n৯ ্ Lapel on . ‘ 3 ae ine Beige AOS\nvant arn a oa / উর বল\n5 ne \\ ae een\n7 & | uo ১ | ay :. : It\n১) SS N: RA fi\nMN.\ntLe\nM4\nশশা]\nবাউল\n% DHAKA ¥\n¥ con’\n2h\nBag\nry\n৫১\nof\nরর.\nঢাকার দুই সিটিতে ত্রিমুখী লড়াই\nদেখার অপেক্ষায় রাজ\nদেখার অপেক্ষায় রাজধানীবাসী",
+            "kept_lines": [
+              {
+                "line_index": 0,
+                "raw_text": "পন ; হাসিন",
+                "normalized_text": "পন ; হাসিন",
+                "quality_score": 41.8
+              },
+              {
+                "line_index": 1,
+                "raw_text": "©) eae Ni -. a",
+                "normalized_text": "©) eae Ni -. a",
+                "quality_score": 47.0
+              },
+              {
+                "line_index": 2,
+                "raw_text": "~ SUG [ie ¢ ইসি ৬৮] টি",
+                "normalized_text": "~ SUG [ie ¢ ইসি ৬৮] টি",
+                "quality_score": 47.3
+              },
+              {
+                "line_index": 3,
+                "raw_text": "্ © 627, রী 4 Pes age, ক, 12 1",
+                "normalized_text": "্ © 627, রী 4 Pes age, ক, 12 1",
+                "quality_score": 47.1
+              },
+              {
+                "line_index": 4,
+                "raw_text": "টি mS < for} a সহ তা \\ %, DHAKA eH i",
+                "normalized_text": "টি mS < for} a সহ তা \\ %, DHAKA eH i",
+                "quality_score": 53.5
+              },
+              {
+                "line_index": 5,
+                "raw_text": "eo ২ PTD gt ta, = C ১ ২5",
+                "normalized_text": "eo ২ PTD gt ta, = C ১ ২5",
+                "quality_score": 55.2
+              },
+              {
+                "line_index": 6,
+                "raw_text": "সার, ০:৮১1% wet. | A টিটি হর",
+                "normalized_text": "সার, ০:৮১1% wet. | A টিটি হর",
+                "quality_score": 48.0
+              },
+              {
+                "line_index": 7,
+                "raw_text": "৯২২ 1 DEO oo EERE’ 741 Mag Woe",
+                "normalized_text": "৯২২ 1 DEO oo EERE’ 741 Mag Woe",
+                "quality_score": 64.5
+              },
+              {
+                "line_index": 8,
+                "raw_text": "1 foie লট রি NY 2 gees",
+                "normalized_text": "1 foie লট রি NY 2 gees",
+                "quality_score": 59.6
+              },
+              {
+                "line_index": 9,
+                "raw_text": "LN Ges) (a ed Zs Th ws (em 4 ic 5 নিট",
+                "normalized_text": "LN Ges) (a ed Zs Th ws (em 4 ic 5 নিট",
+                "quality_score": 61.2
+              },
+              {
+                "line_index": 10,
+                "raw_text": "৯ ্ Lapel on . ‘ 3 ae ine Beige AOS",
+                "normalized_text": "৯ ্ Lapel on . ‘ 3 ae ine Beige AOS",
+                "quality_score": 59.2
+              },
+              {
+                "line_index": 11,
+                "raw_text": "vant arn a oa / উর বল |",
+                "normalized_text": "vant arn a oa / উর বল",
+                "quality_score": 64.0
+              },
+              {
+                "line_index": 12,
+                "raw_text": "5 ne \\ ae een |",
+                "normalized_text": "5 ne \\ ae een",
+                "quality_score": 55.7
+              },
+              {
+                "line_index": 13,
+                "raw_text": "7 & | uo ১ | ay :. : It ,",
+                "normalized_text": "7 & | uo ১ | ay :. : It",
+                "quality_score": 43.8
+              },
+              {
+                "line_index": 14,
+                "raw_text": "১) SS N: RA fi",
+                "normalized_text": "১) SS N: RA fi",
+                "quality_score": 53.7
+              },
+              {
+                "line_index": 15,
+                "raw_text": "MN.",
+                "normalized_text": "MN.",
+                "quality_score": 48.7
+              },
+              {
+                "line_index": 16,
+                "raw_text": "tLe",
+                "normalized_text": "tLe",
+                "quality_score": 57.0
+              },
+              {
+                "line_index": 17,
+                "raw_text": "M4",
+                "normalized_text": "M4",
+                "quality_score": 56.4
+              },
+              {
+                "line_index": 18,
+                "raw_text": "শশা]",
+                "normalized_text": "শশা]",
+                "quality_score": 30.7
+              },
+              {
+                "line_index": 19,
+                "raw_text": "বাউল",
+                "normalized_text": "বাউল",
+                "quality_score": 44.0
+              },
+              {
+                "line_index": 20,
+                "raw_text": "% DHAKA ¥",
+                "normalized_text": "% DHAKA ¥",
+                "quality_score": 46.9
+              },
+              {
+                "line_index": 21,
+                "raw_text": "¥ con’",
+                "normalized_text": "¥ con’",
+                "quality_score": 36.2
+              },
+              {
+                "line_index": 22,
+                "raw_text": "2h",
+                "normalized_text": "2h",
+                "quality_score": 56.4
+              },
+              {
+                "line_index": 23,
+                "raw_text": "Bag",
+                "normalized_text": "Bag",
+                "quality_score": 57.0
+              },
+              {
+                "line_index": 24,
+                "raw_text": "ry",
+                "normalized_text": "ry",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 25,
+                "raw_text": "৫১,",
+                "normalized_text": "৫১",
+                "quality_score": 56.0
+              },
+              {
+                "line_index": 26,
+                "raw_text": "of",
+                "normalized_text": "of",
+                "quality_score": 56.7
+              },
+              {
+                "line_index": 27,
+                "raw_text": "রর.",
+                "normalized_text": "রর.",
+                "quality_score": 48.7
+              },
+              {
+                "line_index": 28,
+                "raw_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+                "normalized_text": "ঢাকার দুই সিটিতে ত্রিমুখী লড়াই",
+                "quality_score": 46.1
+              },
+              {
+                "line_index": 29,
+                "raw_text": "দেখার অপেক্ষায় রাজ",
+                "normalized_text": "দেখার অপেক্ষায় রাজ",
+                "quality_score": 46.1
+              },
+              {
+                "line_index": 30,
+                "raw_text": "দেখার অপেক্ষায় রাজধানীবাসী",
+                "normalized_text": "দেখার অপেক্ষায় রাজধানীবাসী",
+                "quality_score": 46.0
+              }
+            ],
+            "rejected_lines": []
+          },
+          "claim_extraction_reliable": true,
+          "text_presence": "CONFIRMED",
+          "claim_extraction_reason": null
+        },
+        "routing_reason": "FORENSICS_REQUIRES_CROSSREF: UNCERTAIN (49.0%)",
+        "modules": {
+          "ocr": "complete",
+          "transcription": "not_applicable",
+          "claim_extraction": "ok",
+          "external_verification": "SEARCH_FAILED",
+          "cheapfake_analysis": "ok",
+          "visual_similarity": "NOT_CHECKED"
+        },
+        "analysis_summary": {
+          "claims_found": 1,
+          "ocr_claim_candidates_before_filtering": 11,
+          "reliable_claims_after_filtering": 1,
+          "claims_filtered_as_noise_or_duplicates": 10,
+          "fact_checkable_claims_checked": 1,
+          "external_searches_performed": 3,
+          "primary_claim_found": false,
+          "external_evidence_found": false,
+          "search_status": "SEARCH_FAILED",
+          "cheapfake_flags_found": 0,
+          "visual_similarity_verdict": "NOT_CHECKED"
+        },
+        "ready_for_next_agent": true,
+        "processed_at": "2026-11-28T17:20:14.526815+00:00"
+      }
+    },
+    "decision_state": {
+      "ingestor_available": true,
+      "provenance_available": true,
+      "forensics_available": true,
+      "cross_reference_available": true,
+      "strong_provenance_evidence": false,
+      "c2pa_tampered_evidence": false,
+      "c2pa_verification_incomplete": false,
+      "strong_manipulation_evidence": false,
+      "contextual_contradiction": false,
+      "contextual_conflict": false,
+      "verified_context": false,
+      "integrity_valid": true,
+      "official_source_corroboration": false,
+      "source_image_match": false,
+      "baseline_trigger": "NO_DECISIVE_PROVENANCE_FORENSIC_OR_CONTEXTUAL_EVIDENCE",
+      "used_inconclusive_baseline": true,
+      "used_no_evidence_default": false,
+      "evidence_contributions": [
+        {
+          "source": "chain_of_custody",
+          "authentic": 4
+        },
+        {
+          "source": "Error Level Analysis (compression consistency)",
+          "authentic": 3.25
+        },
+        {
+          "source": "Noise & frequency-domain analysis",
+          "authentic": 2.75
+        }
+      ]
+    },
+    "is_calibrated_probability": false,
+    "likelihood_note": "Policy-based evidence distribution; values are not calibrated probabilities or percentages of image content.",
+    "ready_for_display": true
+  },
+  "ready_for_display": true
+}
