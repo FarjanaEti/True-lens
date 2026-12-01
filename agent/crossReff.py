@@ -1035,7 +1035,13 @@ def _prepare_image_ocr_variants(file_path: str, layout_aware: bool = True) -> li
 
 
 def extract_news_card_fields(file_path: str, ocr_language: str = "ben+eng") -> dict:
-    """OCR stable news-card bands without merging caption, headline and footer."""
+    """OCR stable news-card bands without merging caption, headline and footer.
+
+    News cards are commonly square as well as portrait. Publisher OCR is not
+    a prerequisite here: logos are frequently clipped or stylised, and using
+    successful logo OCR to decide whether headline OCR should run creates a
+    circular blind spot for previously unseen cards.
+    """
     if not TESSERACT_AVAILABLE:
         return {"status": "unavailable", "applicable": False,
                 "reason": "TESSERACT_NOT_AVAILABLE"}
@@ -1043,15 +1049,28 @@ def extract_news_card_fields(file_path: str, ocr_language: str = "ben+eng") -> d
         with Image.open(file_path) as source:
             image = ImageOps.exif_transpose(source).convert("RGB")
         width, height = image.size
-        if height < 500 or width < 400 or height / max(width, 1) < 1.05:
+        if height < 300 or width < 300:
             return {"status": "not_applicable", "applicable": False,
-                    "reason": "NOT_A_PORTRAIT_NEWS_CARD"}
+                    "reason": "IMAGE_TOO_SMALL_FOR_STRUCTURED_NEWS_CARD_OCR"}
 
-        bands = {
-            "caption": (0, int(height * .48), width, int(height * .65)),
-            "headline": (0, int(height * .62), width, int(height * .92)),
-            "footer": (0, int(height * .90), width, height),
-        }
+        square_layout = height / max(width, 1) < 1.05
+        if not square_layout:
+            # Preserve the established portrait-card layout used by the
+            # railway reference regression.
+            bands = {
+                "caption": (0, int(height * .48), width, int(height * .65)),
+                "headline": (0, int(height * .62), width, int(height * .92)),
+                "footer": (0, int(height * .90), width, height),
+            }
+        else:
+            # Square publisher cards generally place the claim above a large
+            # photograph and its credit. Keeping these bands separate stops
+            # the photo credit from being promoted into the headline query.
+            bands = {
+                "headline": (0, 0, width, int(height * .40)),
+                "caption": (0, int(height * .78), width, height),
+                "footer": (0, int(height * .90), width, height),
+            }
         output = {}
         for name, box in bands.items():
             crop = image.crop(box)
@@ -1059,17 +1078,46 @@ def extract_news_card_fields(file_path: str, ocr_language: str = "ben+eng") -> d
             if scale > 1.05:
                 crop = crop.resize((int(crop.width * scale), int(crop.height * scale)),
                                    Image.Resampling.LANCZOS)
-            raw = pytesseract.image_to_string(
-                crop, lang=ocr_language, config="--oem 3 --psm 6" + _tessdata_config()
-            )
-            normalized = normalize_ocr_text(raw)["text"]
+            configs = ("--oem 3 --psm 6", "--oem 3 --psm 11") if name == "headline" else ("--oem 3 --psm 6",)
+            readings = []
+            for config in configs:
+                candidate_raw = pytesseract.image_to_string(
+                    crop, lang=ocr_language, config=config + _tessdata_config()
+                )
+                candidate_text = normalize_ocr_text(candidate_raw)["text"]
+                quality = _ocr_quality(candidate_text)
+                readings.append((quality["bangla_coverage"], quality["score"],
+                                 candidate_raw, candidate_text))
+            _, _, raw, normalized = max(readings, key=lambda item: (item[0], item[1]))
             output[name] = {
                 "bounding_box": list(box), "text": normalized,
                 "raw_text": raw, "quality_score": _ocr_quality(normalized)["score"],
             }
+        if square_layout:
+            headline_lines = [line.strip() for line in output["headline"]["text"].splitlines()
+                              if line.strip()]
+            if len(headline_lines) > 2:
+                selected = sorted(range(len(headline_lines)),
+                                  key=lambda index: len(headline_lines[index]), reverse=True)[:2]
+                output["headline"]["text"] = "\n".join(
+                    headline_lines[index] for index in sorted(selected))
         headline = reconstruct_news_headline(output["headline"]["text"])
+        headline_words = headline.get("text", "").split()
+        bangla_letters = sum("\u0980" <= char <= "\u09ff"
+                             for char in headline.get("text", ""))
+        # A bounded headline band supplies the structural context that generic
+        # sentence extraction lacks for Bengali headlines. Do not require an
+        # English-centric event/entity lexicon before searching the claim.
+        if (headline.get("status") == "INCOMPLETE" and len(headline_words) >= 4
+                and bangla_letters >= 8):
+            headline["status"] = "COMPLETE"
+            headline["reasons"] = ["STRUCTURED_NEWS_CARD_HEADLINE"]
         output["headline"]["reconstruction"] = headline
         output["headline"]["text"] = headline.get("text") or output["headline"]["text"]
+        if headline.get("status") == "NOT_FOUND":
+            return {"status": "not_applicable", "applicable": False,
+                    "reason": "NO_COHERENT_HEADLINE_IN_NEWS_CARD_BAND",
+                    "regions": output}
         return {"status": "complete", "applicable": True, "regions": output}
     except Exception as exc:
         return {"status": "error", "applicable": False,
@@ -3384,13 +3432,84 @@ def compare_claim_to_evidence(
     }
 
 
+def _inspect_publisher_article(url: str, media_path: str = "",
+                               photographic_regions: list = None) -> dict:
+    """Read publisher-owned article metadata and compare its lead image.
+
+    Search snippets remain discovery evidence.  This bounded follow-up records
+    the publisher page's own headline and, when available, checks its declared
+    lead image against the upload and detected photographic regions.
+    """
+    domain = normalize_domain(url)
+    if not BS4_AVAILABLE or not url or not is_trusted_domain(domain):
+        return {"status": "NOT_CHECKED", "reason": "INELIGIBLE_SOURCE_URL"}
+    try:
+        response = requests.get(
+            url, headers={"User-Agent": "Mozilla/5.0 (TrueLens fact-check bot)"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        headline_tag = (soup.select_one('meta[property="og:title"]')
+                        or soup.select_one('meta[name="twitter:title"]'))
+        image_tag = (soup.select_one('meta[property="og:image"]')
+                     or soup.select_one('meta[name="twitter:image"]'))
+        headline = ((headline_tag.get("content") if headline_tag else "")
+                    or (soup.title.get_text(" ", strip=True) if soup.title else ""))
+        image_url = image_tag.get("content") if image_tag else ""
+        result = {"status": "ARTICLE_RETRIEVED", "url": response.url,
+                  "domain": normalize_domain(response.url),
+                  "publisher_headline": _normalize_claim_text(headline),
+                  "lead_image_url": image_url, "image_comparison": {"status": "NOT_CHECKED"}}
+        if not (image_url and media_path and IMAGEHASH_AVAILABLE):
+            return result
+        image_response = requests.get(
+            image_url, headers={"User-Agent": "Mozilla/5.0 (TrueLens fact-check bot)"},
+            timeout=REQUEST_TIMEOUT,
+        )
+        image_response.raise_for_status()
+        from io import BytesIO
+        with Image.open(BytesIO(image_response.content)) as remote_source:
+            remote = ImageOps.exif_transpose(remote_source).convert("RGB")
+            remote_hash = imagehash.phash(remote)
+        candidates = []
+        with Image.open(media_path) as local_source:
+            local = ImageOps.exif_transpose(local_source).convert("RGB")
+            candidates.append(("whole_upload", imagehash.phash(local)))
+            for index, region in enumerate(photographic_regions or []):
+                box = (region.get("bounding_box") or region.get("bbox")
+                       or region.get("box"))
+                if isinstance(box, (list, tuple)) and len(box) == 4:
+                    x, y, third, fourth = [int(value) for value in box]
+                    # Region detectors may emit either x1,y1,x2,y2 or x,y,w,h.
+                    x2 = third if third > x else x + third
+                    y2 = fourth if fourth > y else y + fourth
+                    if x2 > x and y2 > y:
+                        candidates.append((f"photographic_region_{index + 1}",
+                                           imagehash.phash(local.crop((x, y, x2, y2)))))
+        scope, distance = min(
+            ((scope, int(remote_hash - candidate_hash))
+             for scope, candidate_hash in candidates), key=lambda item: item[1]
+        )
+        result["image_comparison"] = {
+            "status": ("VISUAL_SOURCE_MATCH" if distance <= VISUAL_SIMILARITY_MAX_DISTANCE
+                       else "NO_VISUAL_SOURCE_MATCH"),
+            "scope": scope, "phash_distance": distance,
+        }
+        return result
+    except Exception as exc:
+        return {"status": "RETRIEVAL_FAILED", "url": url,
+                "error": f"{type(exc).__name__}: {exc}"}
+
+
 # ============================================================
 # CLAIM VERIFICATION
 # ============================================================
 
 
 def verify_claims(
-    claims: list, publisher: dict = None, reconstructed_headline: str = ""
+    claims: list, publisher: dict = None, reconstructed_headline: str = "",
+    media_path: str = "", photographic_regions: list = None,
 ) -> dict:
 
     if not claims:
@@ -3530,6 +3649,29 @@ def verify_claims(
                              "publisher_identity": result.get("domain"),
                              "detected_media_publisher": (publisher or {}).get("name"),
                              "detected_media_publisher_domain": (publisher or {}).get("domain")})
+
+                configured_publisher = next(
+                    (entry for entry in PUBLISHER_CATALOG.values()
+                     if entry.get("domain") == result.get("domain")), None)
+                if configured_publisher:
+                    article = _inspect_publisher_article(
+                        result.get("url", ""), media_path, photographic_regions)
+                    comp["publisher_article"] = article
+                    comp["retrieved_publisher"] = {
+                        "name": configured_publisher.get("name"),
+                        "domain": configured_publisher.get("domain"),
+                        "method": "SEARCH_RESULT_AND_PUBLISHER_PAGE",
+                        "logo_authenticated": False,
+                    }
+                    article_headline = article.get("publisher_headline", "")
+                    if article_headline:
+                        page_comp = compare_claim_to_evidence(
+                            claim, article_headline, result.get("domain", "unknown"),
+                            result.get("url", ""), "official_publisher_article")
+                        for key in ("text_verdict", "overlap_score", "keyword_overlap",
+                                    "sequence_similarity", "entity_matches",
+                                    "entity_mismatches", "final_verdict"):
+                            comp[key] = page_comp[key]
 
                 evidence_comparisons.append(comp)
 
@@ -4176,10 +4318,19 @@ def run_crossref_agent(provenance_output: dict, forensics_output: dict) -> dict:
         normalized_ocr = ocr_result.get("normalized_text") or normalize_ocr_text(ocr_text)["text"]
         contextual_observations = detect_contextual_annotations(ocr_text)
         publisher = detect_publisher(ocr_text, ocr_result.get("ocr_attempts", []))
+        structured_image_path = provenance_output.get("source_file_path") or file_path
+        if not os.path.exists(structured_image_path):
+            structured_image_path = file_path
+        news_card_candidate = bool(
+            media_type == "image"
+            and (publisher.get("detected") or layout_aware
+                 or (normalized_ocr.strip()
+                     and float(ocr_result.get("quality_score", 0) or 0) >= 40))
+        )
         news_card_fields = (
             extract_news_card_fields(
-                file_path, ocr_result.get("ocr_language") or "ben+eng")
-            if media_type == "image" and publisher.get("detected")
+                structured_image_path, ocr_result.get("ocr_language") or "ben+eng")
+            if news_card_candidate
             else {"status": "not_applicable", "applicable": False}
         )
         separated_headline = (
@@ -4325,6 +4476,8 @@ def run_crossref_agent(provenance_output: dict, forensics_output: dict) -> dict:
                 reconstructed_headline=(
                     headline if headline_result["status"] == "COMPLETE" else ""
                 ),
+                media_path=file_path,
+                photographic_regions=photographic_regions,
             )
 
             all_flags.extend(claim_verification.get("flags", []))
