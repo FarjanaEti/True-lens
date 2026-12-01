@@ -26,6 +26,40 @@ class OcrReconstructionTests(unittest.TestCase):
         self.assertEqual(result["status"], "CONFIRMED_ALTERED_NEWS_CARD")
         self.assertTrue(result["confirmed_alteration"])
 
+    def test_exact_photo_region_does_not_authenticate_edited_card(self):
+        region_matches = [{"region_id": "photo-1", "matches": [{
+            "status": "EXACT_HASH_MATCH", "method": "SHA-256",
+            "reference_id": "reviewed-card", "publisher": "Prothom Alo",
+            "source_url": "local-reviewed://card",
+            "contextual_information": {"news_card_fields": {
+                "headline": {"text": "টিকিট জালিয়াতি চক্রের ৩ সদস্য গ্রেপ্তার"},
+                "caption": {"text": "রেলওয়ে পুলিশের অভিযানে তিন সদস্য গ্রেপ্তার"},
+            }},
+        }]}]
+        fields = {"regions": {
+            "headline": {"text": "রেলে থামছে না নাশকতা ৪ মাসে ৩৪ ঘটনা"},
+            "caption": {"text": "রেলে নাশকতা ঠেকাতে বাহিনী মোতায়েন"},
+        }}
+        result = crossReff.compare_news_card_reference(
+            {"matches": []}, region_matches, {"name": "Prothom Alo"}, fields)
+        self.assertEqual(result["status"], "CONFIRMED_ALTERED_NEWS_CARD")
+        self.assertEqual(result["visual_linkage"]["scope"], "photographic_region")
+        self.assertEqual(result["headline_verification"]["status"], "MATERIAL_ALTERATION")
+        self.assertEqual(result["caption_verification"]["status"], "COMPARED")
+
+    def test_exact_whole_card_still_preserves_reviewed_original(self):
+        visual = {"matches": [{
+            "status": "EXACT_HASH_MATCH", "method": "SHA-256",
+            "reference_id": "reviewed-card", "publisher": "Prothom Alo",
+            "source_url": "local-reviewed://card",
+            "contextual_information": {"news_card_fields": {}},
+        }]}
+        result = crossReff.compare_news_card_reference(
+            visual, [], {"name": "Prothom Alo"}, {"regions": {}})
+        self.assertEqual(result["status"], "REVIEWED_ORIGINAL_EXACT_MATCH")
+        self.assertTrue(result["reviewed_original"])
+        self.assertEqual(result["visual_linkage"]["scope"], "whole_image")
+
     def test_ai_disclosure_is_context_only(self):
         observations = crossReff.detect_contextual_annotations(
             "AI-Generated Image"

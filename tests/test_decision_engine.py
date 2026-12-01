@@ -188,6 +188,24 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(result['confidence'], 'Medium')
         self.assertEqual(result['evidence_support_scores']['manipulated'], 85)
 
+    def test_news_card_photo_link_alone_does_not_grant_authentic_support(self):
+        self.c.update(
+            news_card_fields={'applicable': True},
+            news_card_comparison={
+                'status': 'VISUAL_LINK_ONLY', 'confirmed_alteration': False,
+                'reason': 'Photo linkage exists, but text comparison is incomplete.',
+            },
+            visual_similarity={'matches': [{
+                'status': 'GEOMETRICALLY_VERIFIED_MATCH',
+                'verification_status': 'SOURCE_VERIFIED_AUTHENTIC',
+                'source_url': 'https://publisher.example/original',
+                'publisher': 'Example Publisher',
+            }]},
+        )
+        result = self.decide()
+        self.assertEqual(result['category'], 'Needs Review')
+        self.assertEqual(result['evidence_support_scores']['authentic'], 0)
+
     def test_human_model_alone_does_not_authenticate_news_card(self):
         self.f.update(
             raw_findings={'forensics_guard': {

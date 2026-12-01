@@ -1079,9 +1079,12 @@ def extract_news_card_fields(file_path: str, ocr_language: str = "ben+eng") -> d
 def compare_news_card_reference(visual_match: dict, region_matches: list,
                                 publisher: dict, fields: dict) -> dict:
     """Compare separated card text only after exact/geometric visual linkage."""
-    matches = list((visual_match or {}).get("matches", []))
+    matches = [{**item, "match_scope": "whole_image"}
+               for item in (visual_match or {}).get("matches", [])]
     for region in region_matches or []:
-        matches.extend(region.get("matches", []))
+        matches.extend({**item, "match_scope": "photographic_region",
+                        "region_id": region.get("region_id")}
+                       for item in region.get("matches", []))
     linked = next((item for item in matches if item.get("status") in
                    {"EXACT_HASH_MATCH", "GEOMETRICALLY_VERIFIED_MATCH"}), None)
     if not linked:
@@ -1096,9 +1099,19 @@ def compare_news_card_reference(visual_match: dict, region_matches: list,
     detected_publisher = str((publisher or {}).get("name") or "").casefold()
     publisher_matches = bool(reference_publisher and detected_publisher
                              and reference_publisher == detected_publisher)
-    if linked.get("status") == "EXACT_HASH_MATCH":
+    visual_linkage = {
+        "status": linked.get("status"), "scope": linked.get("match_scope"),
+        "method": linked.get("method"), "region_id": linked.get("region_id"),
+        "reference_id": linked.get("reference_id"),
+    }
+    # Only a hash of the complete upload can establish that the uploaded card
+    # is the reviewed original.  A hash/geometric match from a photo crop only
+    # links the photograph and must still be checked against the card text.
+    if (linked.get("status") == "EXACT_HASH_MATCH"
+            and linked.get("match_scope") == "whole_image"):
         return {"status": "REVIEWED_ORIGINAL_EXACT_MATCH", "confirmed_alteration": False,
                 "reviewed_original": True, "publisher_matches": publisher_matches,
+                "visual_linkage": visual_linkage,
                 "reference_id": linked.get("reference_id"),
                 "source_url": linked.get("source_url"),
                 "candidate_headline": candidate_headline,
@@ -1107,18 +1120,34 @@ def compare_news_card_reference(visual_match: dict, region_matches: list,
     if not (candidate_headline and reference_headline and publisher_matches):
         return {"status": "VISUAL_LINK_ONLY", "confirmed_alteration": False,
                 "reviewed_original": False, "publisher_matches": publisher_matches,
+                "visual_linkage": visual_linkage,
                 "reference_id": linked.get("reference_id"),
                 "reason": "Photo linkage exists, but separated headline or publisher evidence is incomplete."}
     similarity = SequenceMatcher(None, _claim_key(candidate_headline),
                                  _claim_key(reference_headline)).ratio()
     altered = similarity < .55
+    candidate_caption = str((candidate_regions.get("caption") or {}).get("text") or "").strip()
+    reference_caption = str((reference_fields.get("caption") or {}).get("text") or "").strip()
+    caption_similarity = (SequenceMatcher(None, _claim_key(candidate_caption),
+                                          _claim_key(reference_caption)).ratio()
+                          if candidate_caption and reference_caption else None)
     return {
         "status": "CONFIRMED_ALTERED_NEWS_CARD" if altered else "CONTEXT_CORROBORATED",
         "confirmed_alteration": altered, "reviewed_original": False,
         "publisher_matches": publisher_matches, "headline_similarity": round(similarity, 3),
+        "visual_linkage": visual_linkage,
+        "headline_verification": {
+            "status": "MATERIAL_ALTERATION" if altered else "MATCHES_REFERENCE",
+            "candidate_text": candidate_headline, "reference_text": reference_headline,
+            "similarity": round(similarity, 3),
+        },
+        "caption_verification": {
+            "status": ("COMPARED" if caption_similarity is not None else "INCONCLUSIVE"),
+            "candidate_text": candidate_caption, "reference_text": reference_caption,
+            "similarity": round(caption_similarity, 3) if caption_similarity is not None else None,
+        },
         "candidate_headline": candidate_headline, "reference_headline": reference_headline,
-        "candidate_caption": str((candidate_regions.get("caption") or {}).get("text") or ""),
-        "reference_caption": str((reference_fields.get("caption") or {}).get("text") or ""),
+        "candidate_caption": candidate_caption, "reference_caption": reference_caption,
         "reference_id": linked.get("reference_id"), "source_url": linked.get("source_url"),
         "reason": ("The same reviewed source photograph and publisher are present, but the separated headline contradicts the original."
                    if altered else "The linked photograph, publisher and separated headline agree with the reviewed reference."),

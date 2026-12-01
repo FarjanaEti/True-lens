@@ -412,7 +412,11 @@ def run_decision_engine(ingestor_output, provenance_output, forensics_output, cr
         }
         and bool(match.get('source_url')) and bool(match.get('publisher'))
     ]
-    verified_reference = bool(verified_reference_matches)
+    # A news card is a composite claim-bearing artifact.  Matching only its
+    # photograph cannot authenticate altered or unreadable surrounding text.
+    # Whole-card exact matches and completed text comparisons are handled by
+    # the dedicated news-card policy below.
+    verified_reference = bool(verified_reference_matches) and not news_card_applicable
     source_image_match = bool(visual_matches) or any(
         _dict(match).get('verdict') == 'NEAR_DUPLICATE_FOUND'
         for match in _list(c.get('image_matches'))

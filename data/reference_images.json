@@ -2,85 +2,48 @@
   "schema_version": 1,
   "references": [
     {
-      "reference_id": "prothomalo-railway-ticket-fraud-original",
-      "source_url": "local-reviewed://user-confirmed/prothomalo/railway-ticket-fraud",
+      "reference_id": "prothomalo-railway-sabotage-original",
+      "source_url": "https://www.prothomalo.com/bangladesh/district/mldylbqxon",
       "publisher": "Prothom Alo",
-      "acquisition_timestamp": "2026-11-30T17:54:02.754348+00:00",
-      "sha256": "73a082f14295d0e7936ed3e7a20446183b76c44ea910ecb2218c28618624118e",
-      "phash": "a032bbfd4d665258",
-      "dhash": "9fbfcdc4f0b60745",
-      "dimensions": {
-        "width": 1122,
-        "height": 1402
-      },
-      "verification_status": "USER_CONFIRMED_ORIGINAL_NEWS_CARD",
+      "acquisition_timestamp": "2026-12-01T00:00:00+06:00",
+      "sha256": "3c16846a5d1cddbbff4a2de00f8939a8ebbb6fa755cfe45a2e9405223a5c188f",
+      "phash": "a232bbcd4d765258",
+      "dhash": "9fbfcdccf08e8e61",
+      "dimensions": {"width": 1080, "height": 1350},
+      "verification_status": "SOURCE_VERIFIED_AUTHENTIC",
       "contextual_information": {
         "news_card_fields": {
           "caption": {
-            "bounding_box": [
-              0,
-              672,
-              1122,
-              911
-            ],
-            "text": "a en) ee এটি » বি টা\nৃ = মারি... SE A\nস্টেশনে অভিযান চালিয়ে রেলওয়ে পুলিশের হাতে 77774 + ৩ ই...\nপ্রেপ্তার করা হয়েছে। এ সময় তাদের কাছ থেকে\nএকাধিক জাল টিকিট ও ইলেকট্রনিক ভিভাইস জব্দ করা হয়। oily",
-            "raw_text": "a en) ee এটি » বি টা\n\nৃ = মারি... SE A\nস্টেশনে অভিযান চালিয়ে রেলওয়ে পুলিশের হাতে 77774 + ৩ ই...\nপ্রেপ্তার করা হয়েছে। এ সময় তাদের কাছ থেকে\n\nএকাধিক জাল টিকিট ও ইলেকট্রনিক ভিভাইস জব্দ করা হয়। oily\n",
-            "quality_score": 54.1
+            "bounding_box": [0, 648, 1080, 877],
+            "text": "রেলে নাশকতা ঠেকাতে রেল পুলিশ, আরএনবির সঙ্গে নতুন করে আনসার সদস্যদেরও মোতায়েন করা হয়েছে। গত রোববার রাতে চট্টগ্রাম রেল স্টেশনে",
+            "raw_text": "রেলে নাশকতা ঠেকাতে রেল পুলিশ, আরএনবির সঙ্গে নতুন করে আনসার সদস্যদেরও মোতায়েন করা হয়েছে। গত রোববার রাতে চট্টগ্রাম রেল স্টেশনে",
+            "quality_score": 59.0
           },
           "headline": {
-            "bounding_box": [
-              0,
-              869,
-              1122,
-              1289
-            ],
-            "text": "টিকিট জালিয়াতি চক্রের ৩ সদস্য গ্রেপ্তার",
-            "raw_text": "ভি: es Oe ee r Pe A\nটিকিট জালিয়াতি চক্রের\n৩ সদস্য গ্রেপ্তার\n",
-            "quality_score": 53.5,
+            "bounding_box": [0, 837, 1080, 1242],
+            "text": "রেলে থামছে না নাশকতা, ৪ মাসে ৩৪ ঘটনা",
+            "raw_text": "রেলওয়ে পূর্বাঞ্চল\nরেলে থামছে না নাশকতা,\n৪ মাসে ৩৪ ঘটনা",
+            "quality_score": 50.3,
             "reconstruction": {
-              "text": "টিকিট জালিয়াতি চক্রের ৩ সদস্য গ্রেপ্তার",
+              "text": "রেলে থামছে না নাশকতা, ৪ মাসে ৩৪ ঘটনা",
               "status": "COMPLETE",
-              "source_lines": [
-                "টিকিট জালিয়াতি চক্রের",
-                "৩ সদস্য গ্রেপ্তার"
-              ],
+              "source_lines": ["রেলে থামছে না নাশকতা,", "৪ মাসে ৩৪ ঘটনা"],
               "reasons": [],
-              "entities": {
-                "events": [
-                  "গ্রেপ্তার"
-                ],
-                "locations": [],
-                "dates": [],
-                "persons": [],
-                "organizations": [],
-                "numbers": [
-                  {
-                    "value": 3,
-                    "context": "generic"
-                  }
-                ],
-                "time_references": [],
-                "religious_references": []
-              },
-              "language": "bn",
-              "date_text": null
+              "language": "bn"
             }
           },
           "footer": {
-            "bounding_box": [
-              0,
-              1261,
-              1122,
-              1402
-            ],
-            "text": "বাংলাদেশ | ৩০ নভেম্বর ২০২৬ #3 prothomalo.com",
-            "raw_text": "বাংলাদেশ | ৩০ নভেম্বর ২০২৬ #3 prothomalo.com\n",
-            "quality_score": 57.3
+            "bounding_box": [0, 1215, 1080, 1350],
+            "text": "বাংলাদেশ | ৩০ নভেম্বর ২০২৬ | prothomalo.com",
+            "raw_text": "বাংলাদেশ | ৩০ নভেম্বর ২০২৬ | prothomalo.com",
+            "quality_score": 59.5
           }
         },
-        "evidence_basis": "USER_CONFIRMED_ORIGINAL_FILE"
+        "evidence_basis": "USER_CORRECTED_GROUND_TRUTH_AND_OFFICIAL_PUBLISHER_ARTICLE",
+        "source_type": "PROTHOM_ALO_FACEBOOK_NEWS_CARD",
+        "article_headline": "রেলে থামছে না নাশকতা, ৪ মাসে ৩৪ ঘটনা"
       },
-      "local_path": "E:\\Final project\\true-lens-final-image\\TrueLens_Test_Images\\news\\Railway Police Ticket Fraud Arrests.png"
+      "local_path": "E:\\Final project\\true-lens-final-image\\TrueLens_Test_Images\\news\\rn4.jpeg"
     }
   ]
 }
