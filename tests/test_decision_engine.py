@@ -64,6 +64,36 @@ class DecisionTests(unittest.TestCase):
                          'NO_DECISIVE_PROVENANCE_FORENSIC_OR_CONTEXTUAL_EVIDENCE')
         self.assertTrue(result['decision_state']['integrity_valid'])
 
+    def test_source_verified_prothomalo_original_is_authentic(self):
+        self.c.update({
+            'news_card_fields': {'applicable': True},
+            'prothomalo_card_verification': {
+                'status': 'SOURCE_VERIFIED_ORIGINAL_NEWS_CARD',
+                'verified_original': True,
+                'confirmed_alteration': False,
+                'source_url': 'https://www.prothomalo.com/business/example',
+                'reason': 'Official source matches photograph and headline.',
+            },
+        })
+        result = self.decide()
+        self.assertEqual(result['category'], 'Likely Authentic')
+        self.assertEqual(result['strict_verification_status']['status'], 'VERIFIED')
+
+    def test_source_verified_prothomalo_alteration_is_manipulated(self):
+        self.c.update({
+            'news_card_fields': {'applicable': True},
+            'prothomalo_card_verification': {
+                'status': 'SOURCE_VERIFIED_ALTERED_NEWS_CARD',
+                'verified_original': False,
+                'confirmed_alteration': True,
+                'source_url': 'https://www.prothomalo.com/business/example',
+                'reason': 'Same official photograph, materially different headline.',
+            },
+        })
+        result = self.decide()
+        self.assertEqual(result['category'], 'Likely Manipulated')
+        self.assertEqual(result['strict_verification_status']['status'], 'VERIFIED')
+
     def test_visible_ai_disclosure_produces_low_confidence_provisional_assessment(self):
         self.c['contextual_observations'] = [{
             'type': 'VISIBLE_AI_GENERATION_DISCLOSURE',

@@ -351,15 +351,24 @@ def run_decision_engine(ingestor_output, provenance_output, forensics_output, cr
         and float(detector.get('raw_human_score') or 0) >= 0.5
     )
     news_card_comparison = _dict(c.get('news_card_comparison'))
+    publisher_card_verification = _dict(c.get('prothomalo_card_verification'))
     news_card_fields = _dict(c.get('news_card_fields'))
     news_card_applicable = news_card_fields.get('applicable') is True
     confirmed_news_card_alteration = bool(
         news_card_comparison.get('confirmed_alteration') is True
         and _status(news_card_comparison.get('status')) == 'CONFIRMED_ALTERED_NEWS_CARD'
+    ) or bool(
+        publisher_card_verification.get('confirmed_alteration') is True
+        and _status(publisher_card_verification.get('status')) == 'SOURCE_VERIFIED_ALTERED_NEWS_CARD'
+        and publisher_card_verification.get('source_url')
     )
     reviewed_news_card_original = bool(
         news_card_comparison.get('reviewed_original') is True
         and _status(news_card_comparison.get('status')) == 'REVIEWED_ORIGINAL_EXACT_MATCH'
+    ) or bool(
+        publisher_card_verification.get('verified_original') is True
+        and _status(publisher_card_verification.get('status')) == 'SOURCE_VERIFIED_ORIGINAL_NEWS_CARD'
+        and publisher_card_verification.get('source_url')
     )
     strong_manipulation = available['forensics'] and verdict in {
         'MANIPULATED', 'LIKELY_MANIPULATED', 'DEEPFAKE', 'AI_GENERATED'
@@ -517,7 +526,8 @@ def run_decision_engine(ingestor_output, provenance_output, forensics_output, cr
         reasons.append('Input processing or chain of custody is incomplete; the combined evidence requires review.')
     elif confirmed_news_card_alteration:
         category, confidence = 'Likely Manipulated', 'Medium'
-        reasons.append(news_card_comparison.get('reason') or
+        reasons.append(publisher_card_verification.get('reason') or
+                       news_card_comparison.get('reason') or
                        'A reviewed original confirms that the news card was altered.')
     elif strong_manipulation or declared_generative:
         category = 'Likely Manipulated'
@@ -543,7 +553,8 @@ def run_decision_engine(ingestor_output, provenance_output, forensics_output, cr
         confidence = 'High' if trusted_provenance else 'Medium'
         reasons.append(
             supporting[0] if trusted_provenance
-            else news_card_comparison.get('reason') if reviewed_news_card_original
+            else (publisher_card_verification.get('reason') or news_card_comparison.get('reason'))
+            if reviewed_news_card_original
             else 'A reviewed source record independently links this image to its documented origin.'
         )
     elif strong_source_corroboration:
@@ -617,7 +628,8 @@ def run_decision_engine(ingestor_output, provenance_output, forensics_output, cr
         or (support_scores['authentic'] and support_scores['manipulated'])
     )
     strictly_verified = bool(
-        (category == 'Likely Authentic' and (trusted_provenance or verified_reference))
+        (category == 'Likely Authentic'
+         and (trusted_provenance or verified_reference or reviewed_news_card_original))
         or (category == 'Likely Manipulated' and declared_generative)
         or confirmed_news_card_alteration
         or (category == 'Misleading Context' and strong_context)

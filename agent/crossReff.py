@@ -13,6 +13,7 @@ import re
 import os
 import shutil
 import unicodedata
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from agent.reference_images import match_image, match_regions
@@ -3502,6 +3503,303 @@ def _inspect_publisher_article(url: str, media_path: str = "",
                 "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _news_card_photo_crops(image: Image.Image, fields: dict) -> list:
+    """Return bounded photo candidates using the existing card text regions."""
+    width, height = image.size
+    regions = (fields or {}).get("regions") or {}
+    headline_box = (regions.get("headline") or {}).get("bounding_box") or []
+    caption_box = (regions.get("caption") or {}).get("bounding_box") or []
+    boxes = []
+    if len(headline_box) == 4 and len(caption_box) == 4:
+        top = max(0, int(headline_box[3] * .85))
+        bottom = min(height, int(caption_box[1] + height * .10))
+        if bottom - top >= height * .25:
+            boxes.append((0, top, width, bottom))
+    # Common publisher cards put the photograph between the bounded headline
+    # and credit/caption bands. These are layout candidates, not verdict rules.
+    boxes.extend([
+        (0, int(height * .25), width, int(height * .92)),
+        (0, int(height * .30), width, int(height * .90)),
+        (0, int(height * .35), width, int(height * .90)),
+    ])
+    unique = []
+    for box in boxes:
+        if box not in unique and box[3] > box[1]:
+            unique.append(box)
+    return [(f"card_photo_candidate_{index + 1}", image.crop(box), list(box))
+            for index, box in enumerate(unique)]
+
+
+def _feature_photo_comparison(image_bytes: bytes, media_path: str,
+                              fields: dict) -> dict:
+    """Geometrically link a publisher image to a photograph inside a card."""
+    try:
+        remote = cv2.imdecode(np.frombuffer(image_bytes, dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
+        if remote is None:
+            return {"status": "NOT_CHECKED", "reason": "SOURCE_IMAGE_DECODE_FAILED"}
+        remote_scale = min(1.0, 1200 / max(remote.shape[:2]))
+        if remote_scale < 1.0:
+            remote = cv2.resize(remote, None, fx=remote_scale, fy=remote_scale,
+                                interpolation=cv2.INTER_AREA)
+        with Image.open(media_path) as source:
+            local = ImageOps.exif_transpose(source).convert("RGB")
+        detector = cv2.SIFT_create(nfeatures=1000)
+        remote_points, remote_descriptors = detector.detectAndCompute(remote, None)
+        if remote_descriptors is None or len(remote_points) < 8:
+            return {"status": "NOT_CHECKED", "reason": "SOURCE_IMAGE_FEATURES_INSUFFICIENT"}
+        best = {"status": "NO_VISUAL_SOURCE_MATCH", "inliers": 0,
+                "good_matches": 0, "inlier_ratio": 0.0}
+        matcher = cv2.BFMatcher(cv2.NORM_L2)
+        for scope, crop, box in _news_card_photo_crops(local, fields):
+            candidate = cv2.cvtColor(np.asarray(crop), cv2.COLOR_RGB2GRAY)
+            candidate_scale = min(1.0, 900 / max(candidate.shape[:2]))
+            if candidate_scale < 1.0:
+                candidate = cv2.resize(candidate, None, fx=candidate_scale,
+                                       fy=candidate_scale, interpolation=cv2.INTER_AREA)
+            local_points, local_descriptors = detector.detectAndCompute(candidate, None)
+            if local_descriptors is None or len(local_points) < 8:
+                continue
+            pairs = matcher.knnMatch(remote_descriptors, local_descriptors, k=2)
+            good = [first for first, second in pairs if first.distance < .75 * second.distance]
+            if len(good) < 8:
+                continue
+            source_points = np.float32(
+                [remote_points[item.queryIdx].pt for item in good]).reshape(-1, 1, 2)
+            card_points = np.float32(
+                [local_points[item.trainIdx].pt for item in good]).reshape(-1, 1, 2)
+            _, mask = cv2.findHomography(source_points, card_points, cv2.RANSAC, 5.0)
+            inliers = int(mask.sum()) if mask is not None else 0
+            ratio = inliers / max(1, len(good))
+            candidate_result = {
+                "status": ("VISUAL_SOURCE_MATCH" if inliers >= 8 and ratio >= .30
+                           else "NO_VISUAL_SOURCE_MATCH"),
+                "method": "SIFT_RANSAC_GEOMETRIC_LINK", "scope": scope,
+                "bounding_box": box, "good_matches": len(good),
+                "inliers": inliers, "inlier_ratio": round(ratio, 3),
+            }
+            if (inliers, ratio) > (best.get("inliers", 0), best.get("inlier_ratio", 0)):
+                best = candidate_result
+        return best
+    except Exception as exc:
+        return {"status": "NOT_CHECKED", "reason": f"{type(exc).__name__}: {exc}"}
+
+
+def _perceptual_photo_distance(image_bytes: bytes, media_path: str, fields: dict):
+    """Cheaply rank source images before geometric verification."""
+    if not IMAGEHASH_AVAILABLE:
+        return None
+    try:
+        from io import BytesIO
+        with Image.open(BytesIO(image_bytes)) as remote_source:
+            remote_hash = imagehash.phash(ImageOps.exif_transpose(remote_source).convert("RGB"))
+        with Image.open(media_path) as local_source:
+            local = ImageOps.exif_transpose(local_source).convert("RGB")
+            distances = [int(remote_hash - imagehash.phash(crop))
+                         for _, crop, _ in _news_card_photo_crops(local, fields)]
+        return min(distances) if distances else None
+    except Exception:
+        return None
+
+
+def _prothomalo_search_results(query: str) -> list:
+    response = requests.get(
+        "https://www.prothomalo.com/search", params={"q": query},
+        headers={"User-Agent": "Mozilla/5.0 (TrueLens source verifier)"},
+        timeout=REQUEST_TIMEOUT,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    results = []
+    for anchor in soup.select("h3 a[href]"):
+        url = anchor.get("href", "")
+        if normalize_domain(url) != "prothomalo.com":
+            continue
+        title = _normalize_claim_text(anchor.get_text(" ", strip=True))
+        if title and url and not any(item["url"] == url for item in results):
+            results.append({"title": title, "url": url, "method": "PUBLISHER_SEARCH"})
+    return results[:12]
+
+
+def _prothomalo_rss_results() -> list:
+    response = requests.get(
+        "https://www.prothomalo.com/stories.rss",
+        headers={"User-Agent": "Mozilla/5.0 (TrueLens source verifier)"},
+        timeout=REQUEST_TIMEOUT,
+    )
+    response.raise_for_status()
+    root = ET.fromstring(response.content)
+    media_namespace = "http://search.yahoo.com/mrss/"
+    results = []
+    for item in root.findall(".//item")[:80]:
+        link = item.findtext("link", "").strip()
+        title = item.findtext("title", "").strip()
+        media = (item.find(f"{{{media_namespace}}}thumbnail")
+                 or item.find(f"{{{media_namespace}}}content"))
+        media_title = item.find(f".//{{{media_namespace}}}title")
+        if link and title and normalize_domain(link) == "prothomalo.com":
+            results.append({
+                "title": _normalize_claim_text(title),
+                "url": link, "method": "PUBLISHER_RSS",
+                "image_url": media.get("url", "") if media else "",
+                "caption": _normalize_claim_text(
+                    " ".join(media_title.itertext()) if media_title is not None else ""),
+            })
+    return results
+
+
+def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
+    """Retrieve and compare an unregistered Prothom Alo card to publisher data."""
+    regions = (fields or {}).get("regions") or {}
+    headline = _normalize_claim_text((regions.get("headline") or {}).get("text", ""))
+    caption = _normalize_claim_text((regions.get("caption") or {}).get("text", ""))
+    if not (fields or {}).get("applicable") or not headline or not media_path:
+        return {"status": "NOT_APPLICABLE", "verified_original": False,
+                "confirmed_alteration": False}
+
+    def publisher_search():
+        results = _prothomalo_search_results(headline)
+        words = headline.split()
+        if not results and len(words) > 6:
+            results = _prothomalo_search_results(" ".join(words[:6]))
+            for item in results:
+                item["method"] = "PUBLISHER_SEARCH_SHORT_HEADLINE_FALLBACK"
+        return results
+
+    try:
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            search_future = executor.submit(publisher_search)
+            rss_future = executor.submit(_prothomalo_rss_results)
+            search_results = search_future.result()
+            rss_results = rss_future.result()
+    except Exception as exc:
+        return {"status": "RETRIEVAL_FAILED", "verified_original": False,
+                "confirmed_alteration": False,
+                "error": f"{type(exc).__name__}: {exc}"}
+
+    candidates = []
+    seen = set()
+    for item in search_results + rss_results:
+        if item["url"] not in seen:
+            seen.add(item["url"])
+            candidates.append(item)
+
+    # Publisher-search results with the strongest title relationship are
+    # inspected first; RSS supplies direct current lead images even when an
+    # edited headline no longer retrieves its original article.
+    for item in candidates:
+        item["headline_similarity"] = round(SequenceMatcher(
+            None, _claim_key(headline), _claim_key(item.get("title", ""))).ratio(), 3)
+    search_to_inspect = sorted(
+        (item for item in candidates if str(item.get("method", "")).startswith("PUBLISHER_SEARCH")),
+        key=lambda item: item["headline_similarity"], reverse=True)[:2]
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        inspected = list(executor.map(
+            lambda item: _inspect_publisher_article(item["url"]), search_to_inspect))
+    for item, article in zip(search_to_inspect, inspected):
+        if article.get("status") == "ARTICLE_RETRIEVED":
+            item["title"] = article.get("publisher_headline") or item["title"]
+            item["image_url"] = article.get("lead_image_url", "")
+            item["headline_similarity"] = round(SequenceMatcher(
+                None, _claim_key(headline), _claim_key(item["title"])).ratio(), 3)
+
+    def download_candidate(item):
+        image_url = item.get("image_url", "")
+        if not image_url:
+            return item
+        try:
+            response = requests.get(
+                image_url, headers={"User-Agent": "Mozilla/5.0 (TrueLens source verifier)"},
+                timeout=REQUEST_TIMEOUT)
+            response.raise_for_status()
+            item["_image_bytes"] = response.content
+        except Exception as exc:
+            item["image_comparison"] = {
+                "status": "NOT_CHECKED", "reason": f"{type(exc).__name__}: {exc}"}
+        return item
+
+    headline_terms = _keywords(headline)
+    image_candidates = []
+    for item in candidates:
+        if not item.get("image_url"):
+            continue
+        title_terms = _keywords(item.get("title", ""))
+        # Search results are already ranked by the publisher. RSS is broader,
+        # so retain items with subject overlap before downloading thumbnails.
+        if (str(item.get("method", "")).startswith("PUBLISHER_SEARCH")
+                or len(headline_terms & title_terms) >= 2):
+            image_candidates.append(item)
+    # Network reads can overlap, while Pillow/OpenCV decoding remains on this
+    # thread for deterministic behavior across Windows builds.
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        ranked = list(executor.map(download_candidate, image_candidates[:25]))
+    for item in ranked:
+        if item.get("_image_bytes"):
+            item["perceptual_distance"] = _perceptual_photo_distance(
+                item["_image_bytes"], media_path, fields)
+    ranked.sort(key=lambda item: (
+        item.get("perceptual_distance") is None,
+        item.get("perceptual_distance") if item.get("perceptual_distance") is not None else 999,
+        -item.get("headline_similarity", 0)))
+    compared = []
+    for item in ranked[:2]:
+        if item.get("_image_bytes"):
+            item["image_comparison"] = _feature_photo_comparison(
+                item.pop("_image_bytes"), media_path, fields)
+        compared.append(item)
+    for item in ranked[2:]:
+        item.pop("_image_bytes", None)
+    visual_matches = [item for item in compared
+                      if (item.get("image_comparison") or {}).get("status") == "VISUAL_SOURCE_MATCH"]
+    visual_matches.sort(key=lambda item: (
+        (item.get("image_comparison") or {}).get("inliers", 0),
+        item.get("headline_similarity", 0)), reverse=True)
+    linked = visual_matches[0] if visual_matches else None
+    if linked:
+        similarity = linked.get("headline_similarity", 0)
+        source_caption = linked.get("caption", "")
+        caption_similarity = (round(SequenceMatcher(
+            None, _claim_key(caption), _claim_key(source_caption)).ratio(), 3)
+            if caption and source_caption else None)
+        altered = similarity < .55
+        original = similarity >= .72
+        return {
+            "status": ("SOURCE_VERIFIED_ALTERED_NEWS_CARD" if altered else
+                       "SOURCE_VERIFIED_ORIGINAL_NEWS_CARD" if original else
+                       "SOURCE_LINKED_TEXT_INCONCLUSIVE"),
+            "verified_original": original, "confirmed_alteration": altered,
+            "publisher": "Prothom Alo", "publisher_domain": "prothomalo.com",
+            "source_url": linked["url"], "retrieval_method": linked.get("method"),
+            "candidate_headline": headline, "source_headline": linked.get("title"),
+            "headline_similarity": similarity, "candidate_caption": caption,
+            "source_caption": source_caption,
+            "caption_similarity": caption_similarity,
+            "caption_comparison_status": (
+                "MATCHES_SOURCE" if caption_similarity is not None and caption_similarity >= .72
+                else "DIFFERS_FROM_SOURCE" if caption_similarity is not None
+                else "SOURCE_CAPTION_UNAVAILABLE"),
+            "photo_comparison": linked.get("image_comparison"),
+            "reason": ("The official Prothom Alo source uses the same photograph but a materially different headline."
+                       if altered else "The official Prothom Alo source matches the card photograph and headline."
+                       if original else "The photograph is linked to Prothom Alo, but headline agreement is inconclusive."),
+            "evidence": [{"url": item["url"], "headline": item.get("title"),
+                          "headline_similarity": item.get("headline_similarity"),
+                          "photo_comparison": item.get("image_comparison")}
+                         for item in visual_matches[:3]],
+        }
+    context = max(candidates, key=lambda item: item.get("headline_similarity", 0), default=None)
+    return {
+        "status": "CONTEXT_MATCH_ONLY" if context and context.get("headline_similarity", 0) >= .72
+                  else "NO_RELIABLE_SOURCE_MATCH",
+        "verified_original": False, "confirmed_alteration": False,
+        "publisher": "Prothom Alo", "publisher_domain": "prothomalo.com",
+        "source_url": context.get("url") if context else None,
+        "candidate_headline": headline,
+        "source_headline": context.get("title") if context else None,
+        "headline_similarity": context.get("headline_similarity") if context else None,
+        "reason": "No publisher photograph link was established; text-only retrieval cannot authenticate the card.",
+    }
+
+
 # ============================================================
 # CLAIM VERIFICATION
 # ============================================================
@@ -4414,6 +4712,12 @@ def run_crossref_agent(provenance_output: dict, forensics_output: dict) -> dict:
         ) if news_card_fields.get("applicable") else {
             "status": "NOT_APPLICABLE", "confirmed_alteration": False,
         }
+        prothomalo_card_verification = (
+            verify_prothomalo_news_card(news_card_fields, structured_image_path)
+            if media_type == "image" and news_card_fields.get("applicable")
+            else {"status": "NOT_APPLICABLE", "verified_original": False,
+                  "confirmed_alteration": False}
+        )
 
         all_flags.extend(visual_similarity_result.get("flags", []))
 
@@ -4546,6 +4850,7 @@ def run_crossref_agent(provenance_output: dict, forensics_output: dict) -> dict:
             "region_reference_matches": region_reference_matches,
             "news_card_fields": news_card_fields,
             "news_card_comparison": news_card_comparison,
+            "prothomalo_card_verification": prothomalo_card_verification,
             "publisher": publisher,
             "source_matches": [comparison for claim in claim_verification["claim_results"] for comparison in claim.get("evidence_comparisons", []) if comparison.get("final_verdict") == "CORROBORATED"],
             "image_matches": (
