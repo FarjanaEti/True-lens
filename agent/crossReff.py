@@ -3455,13 +3455,18 @@ def _inspect_publisher_article(url: str, media_path: str = "",
                         or soup.select_one('meta[name="twitter:title"]'))
         image_tag = (soup.select_one('meta[property="og:image"]')
                      or soup.select_one('meta[name="twitter:image"]'))
+        published_tag = (soup.select_one('meta[property="article:published_time"]')
+                         or soup.select_one('meta[name="article:published_time"]'))
         headline = ((headline_tag.get("content") if headline_tag else "")
                     or (soup.title.get_text(" ", strip=True) if soup.title else ""))
         image_url = image_tag.get("content") if image_tag else ""
         result = {"status": "ARTICLE_RETRIEVED", "url": response.url,
                   "domain": normalize_domain(response.url),
                   "publisher_headline": _normalize_claim_text(headline),
-                  "lead_image_url": image_url, "image_comparison": {"status": "NOT_CHECKED"}}
+                  "lead_image_url": image_url,
+                  "published_date": ((published_tag.get("content", "")[:10]
+                                      if published_tag else "") or None),
+                  "image_comparison": {"status": "NOT_CHECKED"}}
         if not (image_url and media_path and IMAGEHASH_AVAILABLE):
             return result
         image_response = requests.get(
@@ -3501,6 +3506,87 @@ def _inspect_publisher_article(url: str, media_path: str = "",
     except Exception as exc:
         return {"status": "RETRIEVAL_FAILED", "url": url,
                 "error": f"{type(exc).__name__}: {exc}"}
+
+
+def _publisher_terms(text: str) -> set:
+    """Canonical Bengali spelling variants for publisher-result routing only."""
+    value = unicodedata.normalize("NFC", _normalize_claim_text(text)).casefold()
+    value = value.replace("য়", "য়").replace("ড়", "ড়").replace("ঢ়", "ঢ়")
+    # Do not measure Bengali tokens after _claim_key: that helper removes
+    # combining vowel signs, making valid words such as "তিন" appear to have
+    # only two characters and silently dropping useful identity evidence.
+    return {token for token in re.findall(r"[\u0980-\u09ff]+|[a-z0-9]+", value)
+            if len(token) > 2}
+
+
+def _publisher_text_key(text: str) -> str:
+    """Comparable publisher text with equivalent Bengali code points unified."""
+    value = unicodedata.normalize("NFC", _normalize_claim_text(text)).casefold()
+    value = value.replace("য়", "য়").replace("ড়", "ড়").replace("ঢ়", "ঢ়")
+    return _claim_key(value)
+
+
+def _publisher_headline_similarity(left: str, right: str) -> float:
+    return round(SequenceMatcher(
+        None, _publisher_text_key(left), _publisher_text_key(right)).ratio(), 3)
+
+
+def _bangla_date_key(text: str):
+    digits = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+    months = {
+        "জানুয়ারি": 1, "জানুয়ারি": 1, "ফেব্রুয়ারি": 2, "ফেব্রুয়ারি": 2,
+        "মার্চ": 3, "এপ্রিল": 4, "মে": 5, "জুন": 6, "জুলাই": 7,
+        "আগস্ট": 8, "সেপ্টেম্বর": 9, "অক্টোবর": 10, "নভেম্বর": 11,
+        "ডিসেম্বর": 12,
+    }
+    value = unicodedata.normalize("NFC", str(text or "")).translate(digits)
+    match = re.search(r"(\d{1,2})\s+(%s)\s+(\d{4})" % "|".join(months), value)
+    if not match:
+        return None
+    return f"{int(match.group(3)):04d}-{months[match.group(2)]:02d}-{int(match.group(1)):02d}"
+
+
+def _enrich_news_card_headline(fields: dict, ocr_attempts: list) -> dict:
+    """Recover a missing adjacent headline line from already-produced OCR."""
+    regions = (fields or {}).get("regions") or {}
+    headline_region = regions.get("headline") or {}
+    structured = _normalize_claim_text(headline_region.get("text", ""))
+    if not structured or len(structured.split()) >= 6:
+        return fields
+    structured_terms = _publisher_terms(structured)
+    if len(structured_terms) < 2:
+        return fields
+    candidates = []
+    for attempt in ocr_attempts or []:
+        lines = []
+        for raw_line in str(attempt.get("raw_text") or "").splitlines():
+            line = _normalize_claim_text(raw_line)
+            if (len(line.split()) < 2 or "prothomalo.com" in line.casefold()
+                    or _bangla_date_key(line) or "ছবি" in line):
+                continue
+            bangla = sum("\u0980" <= char <= "\u09ff" for char in line)
+            if bangla < 5:
+                continue
+            lines.append(line)
+        for index, line in enumerate(lines):
+            for window in (lines[index:index + 1], lines[index:index + 2]):
+                candidate = _normalize_claim_text(" ".join(window))
+                terms = _publisher_terms(candidate)
+                overlap = len(structured_terms & terms)
+                if overlap >= 2 and len(candidate.split()) > len(structured.split()):
+                    candidates.append((overlap, len(terms), candidate))
+    if not candidates:
+        return fields
+    _, _, enriched = max(candidates, key=lambda item: (item[0], item[1]))
+    headline_region["text"] = enriched
+    reconstruction = reconstruct_news_headline(enriched)
+    reconstruction["status"] = "COMPLETE"
+    reconstruction["reasons"] = list(dict.fromkeys(
+        list(reconstruction.get("reasons") or []) + ["ADJACENT_EXISTING_OCR_HEADLINE_LINE"]
+    ))
+    headline_region["reconstruction"] = reconstruction
+    headline_region["structured_text_before_enrichment"] = structured
+    return fields
 
 
 def _news_card_photo_crops(image: Image.Image, fields: dict) -> list:
@@ -3636,10 +3722,19 @@ def _prothomalo_rss_results() -> list:
         media = (item.find(f"{{{media_namespace}}}thumbnail")
                  or item.find(f"{{{media_namespace}}}content"))
         media_title = item.find(f".//{{{media_namespace}}}title")
+        published = item.findtext("pubDate", "").strip()
+        published_date = None
+        if published:
+            try:
+                published_date = datetime.strptime(
+                    published[:16], "%a, %d %b %Y").date().isoformat()
+            except ValueError:
+                pass
         if link and title and normalize_domain(link) == "prothomalo.com":
             results.append({
                 "title": _normalize_claim_text(title),
                 "url": link, "method": "PUBLISHER_RSS",
+                "published_date": published_date,
                 "image_url": media.get("url", "") if media else "",
                 "caption": _normalize_claim_text(
                     " ".join(media_title.itertext()) if media_title is not None else ""),
@@ -3652,6 +3747,8 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
     regions = (fields or {}).get("regions") or {}
     headline = _normalize_claim_text((regions.get("headline") or {}).get("text", ""))
     caption = _normalize_claim_text((regions.get("caption") or {}).get("text", ""))
+    footer = _normalize_claim_text((regions.get("footer") or {}).get("text", ""))
+    card_date = _bangla_date_key(footer)
     if not (fields or {}).get("applicable") or not headline or not media_path:
         return {"status": "NOT_APPLICABLE", "verified_original": False,
                 "confirmed_alteration": False}
@@ -3687,8 +3784,12 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
     # inspected first; RSS supplies direct current lead images even when an
     # edited headline no longer retrieves its original article.
     for item in candidates:
-        item["headline_similarity"] = round(SequenceMatcher(
-            None, _claim_key(headline), _claim_key(item.get("title", ""))).ratio(), 3)
+        item["headline_similarity"] = _publisher_headline_similarity(
+            headline, item.get("title", ""))
+        item["headline_term_overlap"] = len(
+            _publisher_terms(headline) & _publisher_terms(item.get("title", "")))
+        item["card_date_match"] = bool(
+            card_date and item.get("published_date") == card_date)
     search_to_inspect = sorted(
         (item for item in candidates if str(item.get("method", "")).startswith("PUBLISHER_SEARCH")),
         key=lambda item: item["headline_similarity"], reverse=True)[:2]
@@ -3699,8 +3800,13 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
         if article.get("status") == "ARTICLE_RETRIEVED":
             item["title"] = article.get("publisher_headline") or item["title"]
             item["image_url"] = article.get("lead_image_url", "")
-            item["headline_similarity"] = round(SequenceMatcher(
-                None, _claim_key(headline), _claim_key(item["title"])).ratio(), 3)
+            item["published_date"] = article.get("published_date") or item.get("published_date")
+            item["headline_similarity"] = _publisher_headline_similarity(
+                headline, item["title"])
+            item["headline_term_overlap"] = len(
+                _publisher_terms(headline) & _publisher_terms(item["title"]))
+            item["card_date_match"] = bool(
+                card_date and item.get("published_date") == card_date)
 
     def download_candidate(item):
         image_url = item.get("image_url", "")
@@ -3717,16 +3823,17 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
                 "status": "NOT_CHECKED", "reason": f"{type(exc).__name__}: {exc}"}
         return item
 
-    headline_terms = _keywords(headline)
+    headline_terms = _publisher_terms(headline)
     image_candidates = []
     for item in candidates:
         if not item.get("image_url"):
             continue
-        title_terms = _keywords(item.get("title", ""))
+        title_terms = _publisher_terms(item.get("title", ""))
         # Search results are already ranked by the publisher. RSS is broader,
         # so retain items with subject overlap before downloading thumbnails.
         if (str(item.get("method", "")).startswith("PUBLISHER_SEARCH")
-                or len(headline_terms & title_terms) >= 2):
+                or len(headline_terms & title_terms) >= 2
+                or item.get("card_date_match")):
             image_candidates.append(item)
     # Network reads can overlap, while Pillow/OpenCV decoding remains on this
     # thread for deterministic behavior across Windows builds.
@@ -3756,12 +3863,17 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
     linked = visual_matches[0] if visual_matches else None
     if linked:
         similarity = linked.get("headline_similarity", 0)
+        term_overlap = linked.get("headline_term_overlap", 0)
         source_caption = linked.get("caption", "")
         caption_similarity = (round(SequenceMatcher(
             None, _claim_key(caption), _claim_key(source_caption)).ratio(), 3)
             if caption and source_caption else None)
         altered = similarity < .55
-        original = similarity >= .72
+        # Publisher video/article headlines often restate the same event with
+        # different lead wording. A strong normalized lexical core plus the
+        # geometrically linked photograph resolves that identity without
+        # requiring near-verbatim text.
+        original = similarity >= .72 or (similarity >= .58 and term_overlap >= 5)
         return {
             "status": ("SOURCE_VERIFIED_ALTERED_NEWS_CARD" if altered else
                        "SOURCE_VERIFIED_ORIGINAL_NEWS_CARD" if original else
@@ -3769,8 +3881,10 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
             "verified_original": original, "confirmed_alteration": altered,
             "publisher": "Prothom Alo", "publisher_domain": "prothomalo.com",
             "source_url": linked["url"], "retrieval_method": linked.get("method"),
+            "card_date": card_date, "source_date": linked.get("published_date"),
             "candidate_headline": headline, "source_headline": linked.get("title"),
-            "headline_similarity": similarity, "candidate_caption": caption,
+            "headline_similarity": similarity, "headline_term_overlap": term_overlap,
+            "candidate_caption": caption,
             "source_caption": source_caption,
             "caption_similarity": caption_similarity,
             "caption_comparison_status": (
@@ -3782,6 +3896,7 @@ def verify_prothomalo_news_card(fields: dict, media_path: str) -> dict:
                        if altered else "The official Prothom Alo source matches the card photograph and headline."
                        if original else "The photograph is linked to Prothom Alo, but headline agreement is inconclusive."),
             "evidence": [{"url": item["url"], "headline": item.get("title"),
+                          "published_date": item.get("published_date"),
                           "headline_similarity": item.get("headline_similarity"),
                           "photo_comparison": item.get("image_comparison")}
                          for item in visual_matches[:3]],
@@ -4631,6 +4746,9 @@ def run_crossref_agent(provenance_output: dict, forensics_output: dict) -> dict:
             if news_card_candidate
             else {"status": "not_applicable", "applicable": False}
         )
+        if news_card_fields.get("applicable"):
+            news_card_fields = _enrich_news_card_headline(
+                news_card_fields, ocr_result.get("ocr_attempts", []))
         separated_headline = (
             ((news_card_fields.get("regions") or {}).get("headline") or {}).get("text")
         )
